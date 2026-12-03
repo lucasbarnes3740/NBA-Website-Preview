@@ -1577,17 +1577,18 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
         <input type="hidden" name="_subject" value="New Custom Event Request — Newport Boat Adventures">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div class="cev-row">
-          <div class="cev-group"><label class="cev-label">First Name</label><input class="cev-input" type="text" name="First Name" placeholder="Jane"></div>
-          <div class="cev-group"><label class="cev-label">Last Name</label><input class="cev-input" type="text" name="Last Name" placeholder="Smith"></div>
+          <div class="cev-group"><label class="cev-label">First Name</label><input class="cev-input" type="text" name="First Name" placeholder="Jane" required></div>
+          <div class="cev-group"><label class="cev-label">Last Name</label><input class="cev-input" type="text" name="Last Name" placeholder="Smith" required></div>
         </div>
         <div class="cev-row">
-          <div class="cev-group"><label class="cev-label">Email</label><input class="cev-input" type="email" name="Email" placeholder="jane@example.com"></div>
+          <div class="cev-group"><label class="cev-label">Email</label><input class="cev-input" type="email" name="Email" placeholder="jane@example.com" required></div>
           <div class="cev-group"><label class="cev-label">Phone</label><input class="cev-input" type="tel" name="Phone" placeholder="(401) 555-0000"></div>
         </div>
         <div class="cev-row">
           <div class="cev-group"><label class="cev-label">Type of Event</label>
-            <select class="cev-input" name="Type of Event">
+            <select class="cev-input" name="Type of Event" required>
               <option value="">Select an event type...</option>
               <option>Bachelorette / Bachelor</option>
               <option>Proposal</option>
@@ -1616,7 +1617,7 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
             </select>
           </div>
         </div>
-        <div class="cev-group cev-full"><label class="cev-label">Tell Us About Your Vision</label><textarea class="cev-input cev-textarea" name="Vision" placeholder="Share any details, special requests, or ideas you have in mind. The more you tell us, the better we can tailor the experience for you."></textarea></div>
+        <div class="cev-group cev-full"><label class="cev-label">Tell Us About Your Vision</label><textarea class="cev-input cev-textarea" name="Vision" required placeholder="Share any details, special requests, or ideas you have in mind. The more you tell us, the better we can tailor the experience for you."></textarea></div>
         <div style="text-align:center;margin-top:8px">
           <button type="submit" class="btn-primary" style="padding:18px 48px">Send My Request</button>
         </div>
@@ -2186,6 +2187,7 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
     <div>
       <form class="contact-form" id="contactForm">
         <input type="hidden" name="_subject" value="New Inquiry from Newport Boat Adventures Website">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <div class="form-row"><div class="form-group"><label class="form-label">First Name</label><input class="form-input" name="First Name" type="text" placeholder="Jane" required></div><div class="form-group"><label class="form-label">Last Name</label><input class="form-input" name="Last Name" type="text" placeholder="Smith" required></div></div>
