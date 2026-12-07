@@ -79,7 +79,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 /* Mobile touch & tap optimizations */
@@ -933,6 +933,162 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
 .shop-footer-sep-diamond{color:var(--gold);font-size:11px;opacity:.75;letter-spacing:6px}
 .shop-footer-sep::after{content:'';display:block;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.2) 20%,rgba(201,168,76,.4) 50%,rgba(201,168,76,.2) 80%,transparent);margin-top:28px}
 
+/* Nav fit with the extra Bachelorette link on mid-size screens */
+.nav-book-btn{white-space:nowrap}
+@media(min-width:901px) and (max-width:1199px){
+  .nav-links{gap:20px}
+  .nav-link,.nav-dropdown-trigger{letter-spacing:.1em}
+  .nav-logo{font-size:19px}
+  .nav-book-btn{padding:10px 16px}
+}
+/* ══════════ BACHELORETTE PAGE (scoped to #page-bachelorette) ══════════ */
+#page-bachelorette{
+  --b-powder:#dcebf5;--b-powder-lt:#eef6fb;--b-teal:#1c7f80;--b-teal-dk:#14605f;
+  --b-coral:#f07f6a;--b-coral-btn:#dc5a43;--b-coral-lt:#ffa28f;--b-navy:#0d1f3c;--b-white:#fff;
+  background:var(--b-white);color:var(--b-navy);font-family:'Cormorant Garamond',Georgia,serif;
+}
+#page-bachelorette *{box-sizing:border-box}
+#page-bachelorette img{display:block;max-width:100%}
+.bch-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bch-section{padding:64px 0}
+.bch-section.alt{background:var(--b-powder-lt)}
+.bch-center{text-align:center}
+.bch-script{font-family:'Parisienne',cursive;font-weight:400;color:var(--b-coral);line-height:1.1}
+.bch-label{font-family:'Caveat',cursive;font-weight:600;color:var(--b-navy);font-size:22px;line-height:1.2;display:block}
+.bch-h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--b-teal);font-size:clamp(28px,6.5vw,44px);line-height:1.15;margin:4px 0 12px}
+.bch-h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--b-teal);font-size:22px;line-height:1.25;margin:0 0 6px}
+.bch-lead{font-size:20px;line-height:1.55;color:#33415c;max-width:600px;margin:0 auto}
+.bch-body{font-size:18px;line-height:1.55;color:#33415c;margin:0}
+.bch-head{margin-bottom:36px}
+.bch-wave{display:block;width:120px;height:14px;margin:6px auto 0;color:var(--b-teal);opacity:.55}
+
+/* Buttons */
+.bch-btn,.bch-btn-ghost,.bch-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 30px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;border:2px solid transparent;-webkit-tap-highlight-color:transparent}
+.bch-btn{background:var(--b-coral-btn);color:#fff;box-shadow:0 8px 22px rgba(220,90,67,.28)}
+.bch-btn:hover{background:#c94d37;transform:translateY(-2px)}
+.bch-btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.8)}
+.bch-btn-ghost:hover{background:#fff;color:var(--b-navy)}
+.bch-btn-outline{background:transparent;color:var(--b-navy);border-color:var(--b-navy)}
+.bch-btn-outline:hover{background:var(--b-navy);color:#fff}
+.bch-cta-row{display:flex;flex-direction:column;gap:12px;margin-top:32px;align-items:stretch}
+.bch-cta-row.center{align-items:center}
+.bch-cta-row .bch-btn,.bch-cta-row .bch-btn-ghost,.bch-cta-row .bch-btn-outline{width:100%;max-width:340px}
+
+/* 1. Hero */
+.bch-hero{position:relative;min-height:calc(100svh - 60px);display:flex;align-items:flex-end;background-size:cover;background-position:center 45%;color:#fff;overflow:hidden}
+.bch-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,31,60,.2) 0%,rgba(13,31,60,.5) 40%,rgba(13,31,60,.9) 100%)}
+.bch-hero-inner{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto;padding:0 20px 56px;text-align:center}
+.bch-hero .bch-label{color:#fff;font-size:24px;opacity:.95}
+.bch-hero h1{font-family:'Parisienne',cursive;font-weight:400;color:var(--b-coral-lt);font-size:clamp(54px,15vw,112px);line-height:1.02;margin:6px 0 14px;text-shadow:0 2px 24px rgba(13,31,60,.45)}
+.bch-hero-sub{font-size:21px;line-height:1.45;max-width:520px;margin:0 auto;color:rgba(255,255,255,.95)}
+.bch-hero .bch-cta-row{align-items:center}
+
+/* 2. Why a boat */
+.bch-why{display:grid;gap:18px;grid-template-columns:1fr}
+.bch-why-item{background:#fff;border-radius:16px;padding:28px 24px;text-align:center;border:1px solid var(--b-powder)}
+.bch-icon{width:68px;height:68px;border-radius:50%;background:var(--b-powder-lt);border:1px solid var(--b-powder);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--b-teal)}
+.bch-icon svg{width:34px;height:34px}
+
+/* 3. Cruise cards */
+.bch-cards{display:grid;gap:22px;grid-template-columns:1fr}
+.bch-card{background:#fff;border:1px solid var(--b-powder);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(13,31,60,.06)}
+.bch-card-img{position:relative;aspect-ratio:4/3;background:var(--b-powder)}
+.bch-card-img img{width:100%;height:100%;object-fit:cover}
+.bch-badge{position:absolute;top:14px;left:14px;background:var(--b-coral-btn);color:#fff;font-family:'Caveat',cursive;font-weight:600;font-size:20px;line-height:1;padding:8px 14px 9px;border-radius:999px;box-shadow:0 6px 16px rgba(13,31,60,.2)}
+.bch-badge.teal{background:var(--b-teal)}
+.bch-card-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.bch-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 12px;flex-wrap:wrap}
+.bch-card-meta .bch-label{font-size:20px}
+.bch-price{font-family:'Playfair Display',Georgia,serif;color:var(--b-navy);font-size:15px}
+.bch-price strong{font-size:26px;font-weight:500}
+.bch-tagline{font-size:18px;font-style:italic;color:#33415c;margin:0 0 10px}
+.bch-list{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:8px}
+.bch-list li{position:relative;padding-left:22px;font-size:18px;line-height:1.4;color:#33415c}
+.bch-list li::before{content:'';position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--b-coral)}
+.bch-card .bch-btn{margin-top:auto;width:100%}
+.bch-fine{font-size:16px;font-style:italic;color:#5a6782;text-align:center;max-width:720px;margin:26px auto 0;line-height:1.55}
+.bch-fine a{color:var(--b-teal);font-weight:500}
+
+/* 4. Add-ons */
+.bch-addons{display:grid;gap:16px;grid-template-columns:1fr}
+.bch-addon{background:#fff;border:1px solid var(--b-powder);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column}
+.bch-addon .bch-icon{margin:0 0 14px;width:56px;height:56px}
+.bch-addon .bch-icon svg{width:28px;height:28px}
+.bch-addon-price{margin-top:12px;font-family:'Caveat',cursive;font-weight:600;font-size:22px;color:var(--b-coral-btn)}
+.bch-addon-price a{color:var(--b-teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* 5. Partners */
+.bch-coming{background:linear-gradient(135deg,var(--b-powder) 0%,#fff 100%);border:1px dashed rgba(28,127,128,.45);border-radius:18px;padding:34px 22px;text-align:center}
+.bch-coming .bch-script{font-size:clamp(32px,8vw,46px);margin-bottom:6px}
+.bch-partners{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.bch-partners[hidden]{display:none}
+.bch-partner{background:#fff;border:1px solid var(--b-powder);border-radius:16px;padding:20px;text-align:center}
+.bch-partner-logo{height:56px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;background:var(--b-powder-lt);border-radius:10px;font-family:'Caveat',cursive;font-size:20px;color:#5a6782}
+.bch-partner-perk{font-family:'Caveat',cursive;font-weight:600;font-size:20px;color:var(--b-coral-btn);margin-top:6px}
+
+/* 6. Timeline */
+.bch-timeline{list-style:none;margin:0 auto;padding:0;max-width:640px;position:relative}
+.bch-timeline::before{content:'';position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--b-teal),var(--b-powder))}
+.bch-tl{position:relative;padding:0 0 26px 44px}
+.bch-tl:last-child{padding-bottom:0}
+.bch-tl::before{content:'';position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--b-coral)}
+.bch-tl.star::before{background:var(--b-coral)}
+.bch-tl .bch-label{font-size:24px;margin-bottom:2px}
+.bch-tl p{font-size:19px;line-height:1.45;margin:0;color:#33415c}
+.bch-tl p em{color:var(--b-teal);font-style:normal;font-weight:500}
+
+/* 7. Reviews */
+.bch-stars{color:var(--b-coral);letter-spacing:3px;font-size:18px}
+.bch-rating-line{font-family:'Caveat',cursive;font-weight:600;font-size:24px;color:var(--b-navy);margin-top:6px}
+.bch-reviews{display:grid;gap:16px;grid-template-columns:1fr}
+.bch-review{background:#fff;border:1px solid var(--b-powder);border-radius:16px;padding:26px 24px}
+.bch-review p{font-size:19px;line-height:1.5;font-style:italic;color:#33415c;margin:12px 0 14px}
+.bch-review .bch-label{font-size:21px}
+
+/* 8. Gallery */
+.bch-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bch-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:var(--b-powder)}
+.bch-tag{font-family:'Caveat',cursive;font-weight:600;font-size:24px;text-align:center;margin-top:18px}
+.bch-tag a{color:var(--b-teal);text-decoration:none;border-bottom:2px solid var(--b-coral)}
+
+/* 9. FAQ */
+.bch-faq{max-width:760px;margin:0 auto}
+#page-bachelorette .faq-item{border-bottom:1px solid var(--b-powder)}
+#page-bachelorette .faq-question{font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--b-navy);padding:20px 0;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:none;cursor:pointer}
+#page-bachelorette .faq-icon{color:var(--b-coral);border-color:var(--b-coral);font-style:normal;flex-shrink:0}
+#page-bachelorette .faq-answer-inner{font-size:18px;line-height:1.6;color:#33415c;padding:0 0 20px}
+#page-bachelorette .faq-answer-inner a{color:var(--b-teal);font-weight:500}
+
+/* 10. Final CTA */
+.bch-final{position:relative;padding:110px 0;background-size:cover;background-position:center;color:#fff;text-align:center}
+.bch-final::before{content:'';position:absolute;inset:0;background:rgba(13,31,60,.62)}
+.bch-final .bch-wrap{position:relative;z-index:1}
+.bch-final .bch-script{color:var(--b-coral-lt);font-size:clamp(46px,12vw,92px);margin:0 0 10px;text-shadow:0 2px 20px rgba(13,31,60,.4)}
+.bch-final .bch-lead{color:rgba(255,255,255,.92)}
+.bch-final .bch-text{display:block;margin-top:18px;font-family:'Caveat',cursive;font-size:22px;color:#fff}
+.bch-final .bch-text a{color:var(--b-coral-lt);text-decoration:none;border-bottom:1px solid currentColor}
+
+/* Larger screens */
+@media(min-width:560px){
+  .bch-addons{grid-template-columns:1fr 1fr}
+  .bch-cta-row{flex-direction:row;justify-content:center;flex-wrap:wrap}
+  .bch-cta-row .bch-btn,.bch-cta-row .bch-btn-ghost,.bch-cta-row .bch-btn-outline{width:auto}
+}
+@media(min-width:760px){
+  .bch-section{padding:96px 0}
+  .bch-why{grid-template-columns:repeat(3,1fr);gap:22px}
+  .bch-cards{grid-template-columns:1fr 1fr;gap:28px}
+  .bch-reviews{grid-template-columns:repeat(3,1fr)}
+  .bch-partners{grid-template-columns:repeat(3,1fr)}
+  .bch-gallery{gap:12px}
+  .bch-hero{align-items:center;min-height:calc(100vh - 70px)}
+  .bch-hero-inner{padding:80px 32px}
+  .bch-wrap{padding:0 32px}
+}
+@media(min-width:1024px){
+  .bch-addons{grid-template-columns:repeat(4,1fr)}
+}
+
 </style>
 </head>
 <body>
@@ -944,6 +1100,7 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
     <button class="nav-link active" data-page="home" onclick="navigate('home')">Home</button>
     <button class="nav-link" data-page="charters" onclick="navigate('charters')">Charters</button>
     <button class="nav-link" data-page="events" onclick="navigate('events')">Events</button>
+    <button class="nav-link" data-page="bachelorette" onclick="navigate('bachelorette')">Bachelorette</button>
     <div class="nav-dropdown">
       <button class="nav-dropdown-trigger" onclick="navigate('about')">About <span class="nav-caret">▾</span></button>
       <div class="nav-dropdown-menu">
@@ -962,6 +1119,7 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
   <button class="mobile-nav-link" onclick="navigate('home');closeMobileMenu()">Home</button>
   <button class="mobile-nav-link" onclick="navigate('charters');closeMobileMenu()">Charters</button>
   <button class="mobile-nav-link" onclick="navigate('events');closeMobileMenu()">Events</button>
+  <button class="mobile-nav-link" onclick="navigate('bachelorette');closeMobileMenu()">Bachelorette</button>
   <button class="mobile-nav-link" onclick="navigate('about');closeMobileMenu()">About</button>
   <button class="mobile-sub" onclick="navigate('about');closeMobileMenu()">Our Story</button>
   <button class="mobile-sub" onclick="navigate('menu');closeMobileMenu()">Menu</button>
@@ -985,6 +1143,7 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
           <div class="footer-links">
             <button class="footer-link" onclick="navigate('charters')">Charters</button>
             <button class="footer-link" onclick="navigate('events')">Events</button>
+            <button class="footer-link" onclick="navigate('bachelorette')">Bachelorette</button>
             <button class="footer-link" onclick="navigate('about')">Our Story</button>
             <button class="footer-link" onclick="navigate('menu')">Menu</button>
             <button class="footer-link" onclick="navigate('faq')">FAQ</button>
@@ -1631,6 +1790,299 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
 
   <div id="footer-events"></div>
 </div>
+<!-- ══════════════ BACHELORETTE PAGE ══════════════
+     PHOTO SLOTS: every image on this page is marked "SWAP". To change one, upload
+     the new photo to the NBA-Images repo and replace the file name after /main/.
+-->
+<div id="page-bachelorette" class="page">
+
+  <!-- 1. HERO  (SWAP: background-image) -->
+  <section class="bch-hero" style="background-image:url('https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/33_bachelorette_captioned_hats.jpg')" aria-label="Newport bachelorette party cruises">
+    <div class="bch-hero-inner">
+      <span class="bch-label">Newport bachelorette party cruises 🥂</span>
+      <h1>Last Sail Before the Veil</h1>
+      <p class="bch-hero-sub">Private bachelorette cruises on Newport Harbor for up to 12 guests.</p>
+      <div class="bch-cta-row">
+        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Your Cruise</a>
+        <button class="bch-btn-ghost" type="button" onclick="bchScrollTo('bch-cruises')">See the Options</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WHY A BOAT -->
+  <section class="bch-section">
+    <div class="bch-wrap">
+      <div class="bch-head bch-center">
+        <span class="bch-label">Why a boat?</span>
+        <h2 class="bch-h2">The Best Part of a Newport Bach Weekend</h2>
+        <svg class="bch-wave" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7c10 0 10-6 20-6s10 6 20 6 10-6 20-6 10 6 20 6 10-6 20-6 10 6 20 6"/></svg>
+      </div>
+      <div class="bch-why">
+        <div class="bch-why-item">
+          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="6" r="2.5"/><path d="M16 8.5V28M10 13h12M5 19c0 5 5 9 11 9s11-4 11-9M5 19l-2 2M5 19l2 2M27 19l-2 2M27 19l2 2"/></svg></div>
+          <h3 class="bch-h3">All yours</h3>
+          <p class="bch-body">A fully private boat. Your crew, your playlist.</p>
+        </div>
+        <div class="bch-why-item">
+          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="17" r="5"/></svg></div>
+          <h3 class="bch-h3">The best photos of the weekend</h3>
+          <p class="bch-body">Golden hour on the water, with mansions and lighthouses in the background.</p>
+        </div>
+        <div class="bch-why-item">
+          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l2.6 7.4L26 13l-7.4 2.6L16 23l-2.6-7.4L6 13l7.4-2.6z"/><path d="M25 21l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg></div>
+          <h3 class="bch-h3">We handle the details</h3>
+          <p class="bch-body">Food from local favorites, decor, and a photographer if you want one.</p>
+        </div>
+      </div>
+      <div class="bch-cta-row center">
+        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Your Cruise</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CHOOSE YOUR CRUISE -->
+  <section class="bch-section alt" id="bch-cruises">
+    <div class="bch-wrap">
+      <div class="bch-head bch-center">
+        <span class="bch-label">Choose your cruise ⚓</span>
+        <h2 class="bch-h2">Bachelorette Cruises in Newport, RI</h2>
+        <p class="bch-lead">From a golden-hour toast to a Block Island bachelorette day trip, pick the cruise that fits your crew.</p>
+      </div>
+      <div class="bch-cards">
+
+        <article class="bch-card">
+          <div class="bch-card-img"><!-- SWAP --><img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Bachelorette%20-%20Events.png" alt="Bachelorette group toasting on a Newport sunset cruise"><span class="bch-badge">★ Most Popular</span></div>
+          <div class="bch-card-body">
+            <h3 class="bch-h3">Sunset Sip &amp; Sail</h3>
+            <div class="bch-card-meta"><span class="bch-label">2 hours</span><span class="bch-price">from <strong>$499</strong></span></div>
+            <p class="bch-tagline">Our most popular bachelorette cruise.</p>
+            <ul class="bch-list">
+              <li>Golden-hour cruise past the harbor, Fort Adams and the mansions</li>
+              <li>Refreshments included</li>
+              <li>Bring your bubbly for a champagne toast</li>
+            </ul>
+            <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/items/621979/?full-items=yes&flow=1423279">Book This Cruise</a>
+          </div>
+        </article>
+
+        <article class="bch-card">
+          <div class="bch-card-img"><!-- SWAP --><img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/41_couple_floats_cove.jpg" alt="Floating in a quiet cove on a half-day Newport cruise"></div>
+          <div class="bch-card-body">
+            <h3 class="bch-h3">Half-Day Bach Bash</h3>
+            <div class="bch-card-meta"><span class="bch-label">4 hours</span><span class="bch-price">from <strong>$799</strong></span></div>
+            <ul class="bch-list">
+              <li>Swimming, tubing, rock jumping and hidden coves</li>
+              <li>Custom itinerary built around your group</li>
+              <li>Add lunch, like our 6 lobster rolls for $195</li>
+            </ul>
+            <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/items/621972/?full-items=yes&flow=1423279">Book This Cruise</a>
+          </div>
+        </article>
+
+        <article class="bch-card">
+          <div class="bch-card-img"><!-- SWAP --><img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Block%20Island.jpg" alt="Block Island bachelorette day trip by private boat"><span class="bch-badge teal">The Ultimate Day</span></div>
+          <div class="bch-card-body">
+            <h3 class="bch-h3">Block Island Escape</h3>
+            <div class="bch-card-meta"><span class="bch-label">8 hours</span><span class="bch-price">from <strong>$1,350</strong></span></div>
+            <p class="bch-tagline">The ultimate Block Island bachelorette day trip.</p>
+            <ul class="bch-list">
+              <li>A full day by private boat to Block Island</li>
+              <li>Beach time and lunch on the island</li>
+              <li>Time to explore before cruising home at the end of the day</li>
+            </ul>
+            <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/items/719583/?full-items=yes&flow=no">Book This Cruise</a>
+          </div>
+        </article>
+
+        <article class="bch-card">
+          <div class="bch-card-img"><!-- SWAP --><img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Morning%20Cruise%20-%20Home.JPEG" alt="Calm morning recovery cruise on Newport Harbor"></div>
+          <div class="bch-card-body">
+            <h3 class="bch-h3">Recovery Cruise</h3>
+            <div class="bch-card-meta"><span class="bch-label">1.5 hours</span><span class="bch-price">from <strong>$349</strong></span></div>
+            <ul class="bch-list">
+              <li>A slow, easy morning on the water</li>
+              <li>Coffee and breakfast from a local café</li>
+              <li>The perfect Sunday-morning reset</li>
+            </ul>
+            <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/items/719313/?full-items=yes&flow=no">Book This Cruise</a>
+          </div>
+        </article>
+
+      </div>
+      <p class="bch-fine">Prices are for up to 6 guests. Each additional guest is $100, up to 12 total. A fuel charge may apply to Block Island trips. Groups of 7–12 have a different booking process. <a href="#bareboat-charter">See our FAQ for details.</a></p>
+    </div>
+  </section>
+
+  <!-- 4. MAKE IT A PARTY (add-ons) — fill in the [price] placeholders -->
+  <section class="bch-section">
+    <div class="bch-wrap">
+      <div class="bch-head bch-center">
+        <span class="bch-label">Add-ons 🎉</span>
+        <h2 class="bch-h2">Make It a Party</h2>
+      </div>
+      <div class="bch-addons">
+        <div class="bch-addon">
+          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7c4 2 8 3 13 3s9-1 13-3M6 8.5l2 7 3-5.5M13 10l2 7 2-7M19 10l2 7 3-6M3 7v0M29 7v0"/></svg></div>
+          <h3 class="bch-h3">Bach decor kit</h3>
+          <p class="bch-body">Banner, sashes and a backdrop for photos.</p>
+          <div class="bch-addon-price">[price]</div>
+        </div>
+        <div class="bch-addon">
+          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="17" r="5"/></svg></div>
+          <h3 class="bch-h3">Professional photographer</h3>
+          <p class="bch-body">A local photographer on board for the whole cruise.</p>
+          <div class="bch-addon-price">[price]</div>
+        </div>
+        <div class="bch-addon">
+          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c1 2 2.5 3 4 3s3-1 4-3l7 4-3 6-3-1.5V27H11V13.5L8 15 5 9z"/></svg></div>
+          <h3 class="bch-h3">"Bride Crew" sweatshirts</h3>
+          <p class="bch-body">Order matching custom sweatshirts in advance and pick them up at the dock.</p>
+          <div class="bch-addon-price">[price]</div>
+        </div>
+        <div class="bch-addon">
+          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v8a3 3 0 0 0 6 0V4M12 4v24M22 28V4c-3 2-4 6-4 10h4"/></svg></div>
+          <h3 class="bch-h3">Food &amp; drinks</h3>
+          <p class="bch-body">Lobster rolls, sushi platters, charcuterie and more from Newport favorites.</p>
+          <div class="bch-addon-price"><a onclick="navigate('menu')">See the menu →</a></div>
+        </div>
+      </div>
+      <div class="bch-cta-row center">
+        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PLAN THE WHOLE WEEKEND (partner perks)
+       When partners are signed: delete the "bch-coming" banner and remove the word
+       "hidden" from the bch-partners grid, then fill in each [partner] and [perk]. -->
+  <section class="bch-section alt">
+    <div class="bch-wrap">
+      <div class="bch-head bch-center">
+        <span class="bch-label">Your Newport bach weekend</span>
+        <h2 class="bch-h2">Plan the Whole Weekend</h2>
+        <p class="bch-lead">We've teamed up with some of our favorite Newport spots. Book your cruise and get exclusive discounts for your group.</p>
+      </div>
+      <div class="bch-coming">
+        <div class="bch-script">Coming soon</div>
+        <p class="bch-body">Exclusive Newport partner perks coming spring 2027.</p>
+      </div>
+      <div class="bch-partners" hidden>
+        <div class="bch-partner"><div class="bch-partner-logo">logo</div><span class="bch-label">Spa</span><p class="bch-body">[partner]</p><div class="bch-partner-perk">[perk]</div></div>
+        <div class="bch-partner"><div class="bch-partner-logo">logo</div><span class="bch-label">Nails</span><p class="bch-body">[partner]</p><div class="bch-partner-perk">[perk]</div></div>
+        <div class="bch-partner"><div class="bch-partner-logo">logo</div><span class="bch-label">Winery</span><p class="bch-body">[partner]</p><div class="bch-partner-perk">[perk]</div></div>
+        <div class="bch-partner"><div class="bch-partner-logo">logo</div><span class="bch-label">Dinner</span><p class="bch-body">[partner]</p><div class="bch-partner-perk">[perk]</div></div>
+        <div class="bch-partner"><div class="bch-partner-logo">logo</div><span class="bch-label">Hotel</span><p class="bch-body">[partner]</p><div class="bch-partner-perk">[perk]</div></div>
+        <div class="bch-partner"><div class="bch-partner-logo">logo</div><span class="bch-label">Vacation rentals</span><p class="bch-body">[partner]</p><div class="bch-partner-perk">[perk]</div></div>
+      </div>
+      <div class="bch-cta-row center">
+        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Your Cruise</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SAMPLE WEEKEND -->
+  <section class="bch-section">
+    <div class="bch-wrap">
+      <div class="bch-head bch-center">
+        <span class="bch-label">A sample weekend 🗓️</span>
+        <h2 class="bch-h2">Your Newport Bachelorette Weekend</h2>
+      </div>
+      <ol class="bch-timeline">
+        <li class="bch-tl"><span class="bch-label">Friday evening</span><p>Arrive, check in and grab dinner downtown.</p></li>
+        <li class="bch-tl"><span class="bch-label">Saturday morning</span><p>Spa or nails with the crew.</p></li>
+        <li class="bch-tl star"><span class="bch-label">Saturday afternoon</span><p><em>Half-Day Bach Bash</em> on the water, or make Saturday a full <em>Block Island</em> day.</p></li>
+        <li class="bch-tl"><span class="bch-label">Saturday night</span><p>Dinner and going out on Thames Street.</p></li>
+        <li class="bch-tl star"><span class="bch-label">Sunday morning</span><p><em>Recovery Cruise</em>, then brunch.</p></li>
+      </ol>
+      <div class="bch-cta-row center">
+        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Start Planning</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. REVIEWS — fill in the placeholders -->
+  <section class="bch-section alt">
+    <div class="bch-wrap">
+      <div class="bch-head bch-center">
+        <span class="bch-label">What the bridal party says</span>
+        <h2 class="bch-h2">Loved by Bachelorette Crews</h2>
+        <div class="bch-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="bch-rating-line">70+ five-star reviews on Google &amp; TripAdvisor</div>
+      </div>
+      <div class="bch-reviews">
+        <div class="bch-review"><div class="bch-stars">★★★★★</div><p>"[review text]"</p><span class="bch-label">[first name], [month/year]</span></div>
+        <div class="bch-review"><div class="bch-stars">★★★★★</div><p>"[review text]"</p><span class="bch-label">[first name], [month/year]</span></div>
+        <div class="bch-review"><div class="bch-stars">★★★★★</div><p>"[review text]"</p><span class="bch-label">[first name], [month/year]</span></div>
+      </div>
+      <div class="bch-cta-row center">
+        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Your Cruise</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. GALLERY (SWAP any photo) -->
+  <section class="bch-section">
+    <div class="bch-wrap">
+      <div class="bch-head bch-center">
+        <span class="bch-label">On the water 📸</span>
+        <h2 class="bch-h2">Bachelorette Cruise Moments</h2>
+      </div>
+      <div class="bch-gallery">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/33_bachelorette_captioned_hats.jpg" alt="Bachelorette hats on the bow">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/caption%20(6).jpg" alt="Champagne toast on the boat">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Bachelorette%20-%20Events.png" alt="Bachelorette group at sunset by Castle Hill">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/a-fun-birthday-trip-out.jpg" alt="Matching hats on a group cruise">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/can-t-beat-a-sunset-cruise.jpg" alt="Sunset over Newport Harbor">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Susnset%20Lauren%20Finn.webp" alt="Group photo at golden hour">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/41_couple_floats_cove.jpg" alt="Floating in a Newport cove">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/43_group_tower_flag.jpg" alt="Group on the boat with the flag">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/nothing-beats-newport.jpg" alt="Cruising Newport by boat">
+      </div>
+      <div class="bch-tag">Tag us <a href="https://www.instagram.com/newport_boat_adventures_ri" target="_blank" rel="noopener">@newport_boat_adventures_ri</a></div>
+      <div class="bch-cta-row center">
+        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="bch-section alt">
+    <div class="bch-wrap">
+      <div class="bch-head bch-center">
+        <span class="bch-label">Good to know</span>
+        <h2 class="bch-h2">Bachelorette Cruise FAQ</h2>
+      </div>
+      <div class="bch-faq">
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>How many people fit on the boat?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Up to 12 guests.</div></div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>Can we bring our own drinks?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Yes. You're welcome to bring your own food, drinks and alcohol for personal consumption. We have a cooler onboard with light refreshments, and catering is available from local partners.</div></div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>Can we bring decorations?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Yes, but please no confetti or glitter. We have a decor kit you can add.</div></div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>What happens if the weather is bad?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">If bad weather is expected, we'll reach out as early as possible to reschedule or cancel. If we cancel, you get a full refund. If you cancel: full refund 7+ days before your charter, 50% refund 2–7 days before, and no refund within 48 hours.</div></div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>How far ahead should we book?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Summer weekends fill up early. We recommend booking 2–4 months ahead.</div></div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>Where do we meet?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Ann Street Pier on Thames Street, right in downtown Newport and an easy walk from shops, restaurants and hotels.</div></div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>Do you do larger groups?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Our boat is USCG-rated for up to 12 guests. Groups of 7–12 book as a bareboat charter. <a href="#bareboat-charter">Here's how that works.</a></div></div></div>
+      </div>
+      <div class="bch-cta-row center">
+        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FINAL CTA  (SWAP: background-image) -->
+  <section class="bch-final" style="background-image:url('https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Susnset%20Lauren%20Finn.webp')">
+    <div class="bch-wrap">
+      <h2 class="bch-script">Your Crew. Our Boat. One Day.</h2>
+      <p class="bch-lead">Lock in your Newport bachelorette cruise before summer weekends fill up.</p>
+      <div class="bch-cta-row center">
+        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Now</a>
+        <button class="bch-btn-ghost" type="button" onclick="navigate('contact')">Ask Us a Question</button>
+      </div>
+      <span class="bch-text">or text us at <a href="sms:+14018303839">(401) 830-3839</a></span>
+    </div>
+  </section>
+
+  <div id="footer-bachelorette"></div>
+</div>
+
 <!-- ══════════════ ABOUT PAGE ══════════════ -->
 <div id="page-about" class="page">
   <div class="page-hero">
@@ -2320,6 +2772,27 @@ function navigate(page){
   const al=document.querySelector('[data-page="'+page+'"]');
   if(al) al.classList.add('active');
   window.scrollTo(0,0);
+  setPageMeta(page);
+  if(page==='bachelorette'){ if(location.hash!=='#bachelorette') history.replaceState(null,'','#bachelorette'); }
+  else if(location.hash==='#bachelorette'){ history.replaceState(null,'',location.pathname+location.search); }
+}
+var PAGE_META={
+  bachelorette:{
+    t:'Newport Bachelorette Party Boat Cruises | Newport Boat Adventures',
+    d:'Private bachelorette cruises from Newport for up to 12 guests. Sunset sails, half-day adventures, Block Island day trips, decor, photographers and local partner perks. Book your Newport bach weekend.'
+  }
+};
+var DEFAULT_META=null;
+function setPageMeta(page){
+  var md=document.querySelector('meta[name="description"]');
+  if(!DEFAULT_META) DEFAULT_META={t:document.title,d:md?md.getAttribute('content'):''};
+  var m=PAGE_META[page]||DEFAULT_META;
+  document.title=m.t; if(md) md.setAttribute('content',m.d);
+}
+function bchScrollTo(id){
+  var el=document.getElementById(id); if(!el) return;
+  var top=el.getBoundingClientRect().top+window.pageYOffset-70;
+  window.scrollTo({top:top,behavior:'smooth'});
 }
 function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
 function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open')}
@@ -2536,7 +3009,7 @@ function startReviewTimer(){
 document.addEventListener('DOMContentLoaded',()=>{
   // Inject shared footer into every page
   const tpl = document.getElementById('footer-tpl');
-  const ids = ['footer-home','footer-charters','footer-events','footer-about','footer-faq','footer-menu','footer-contact'];
+  const ids = ['footer-home','footer-charters','footer-events','footer-bachelorette','footer-about','footer-faq','footer-menu','footer-contact'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if(el && tpl) el.appendChild(tpl.content.cloneNode(true));
@@ -2560,6 +3033,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   // Handle deep links: open specific FAQ items by hash
   function handleHashRoute(){
     var hash = window.location.hash;
+    if(hash === '#bachelorette'){ navigate('bachelorette'); return true; }
     if(hash === '#bareboat-charter' || hash === '#faq'){
       navigate('faq');
       if(hash === '#bareboat-charter'){
