@@ -79,7 +79,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 /* Mobile touch & tap optimizations */
@@ -197,9 +197,11 @@ body{font-family:var(--font-body);font-size:18px;color:var(--navy);background:va
 
 /* ── EXP CARDS ── */
 .experience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
-.exp-card{background:var(--white);border:1px solid rgba(201,168,76,.15);border-radius:4px;overflow:hidden;transition:all var(--transition);cursor:default}
+.exp-card{background:var(--white);border:1px solid rgba(201,168,76,.15);border-radius:4px;overflow:hidden;transition:all var(--transition);cursor:pointer}
+.exp-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--gold)}
 .exp-card-img{height:240px;background:var(--navy-mid);position:relative;overflow:hidden}
 .exp-card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.exp-card:hover .exp-card-img img{transform:scale(1.05)}
 .exp-card-img-label{position:absolute;bottom:12px;left:16px;font-family:var(--font-ui);font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);background:rgba(13,31,60,.75);padding:4px 10px;border-radius:2px;z-index:2}
 .exp-card-body{padding:28px}
 .exp-card-title{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--navy);margin-bottom:8px}
@@ -931,158 +933,6 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
 .shop-footer-sep-diamond{color:var(--gold);font-size:11px;opacity:.75;letter-spacing:6px}
 .shop-footer-sep::after{content:'';display:block;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.2) 20%,rgba(201,168,76,.4) 50%,rgba(201,168,76,.2) 80%,transparent);margin-top:28px}
 
-/* Nav fit with the extra Bachelorette link on mid-size screens */
-.nav-book-btn{white-space:nowrap}
-@media(min-width:901px) and (max-width:1199px){
-  .nav-links{gap:20px}
-  .nav-link,.nav-dropdown-trigger{letter-spacing:.1em}
-  .nav-logo{font-size:19px}
-  .nav-book-btn{padding:10px 16px}
-}
-/* ══════════ BACHELORETTE PAGE (scoped to #page-bachelorette) ══════════ */
-#page-bachelorette{
-  --b-powder:#dcebf5;--b-powder-lt:#eef6fb;--b-teal:#1c7f80;--b-teal-dk:#14605f;
-  --b-coral:#f07f6a;--b-coral-btn:#dc5a43;--b-coral-lt:#ffa28f;--b-navy:#0d1f3c;--b-white:#fff;
-  background:var(--b-white);color:var(--b-navy);font-family:'Cormorant Garamond',Georgia,serif;
-}
-#page-bachelorette *{box-sizing:border-box}
-#page-bachelorette img{display:block;max-width:100%}
-.bch-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.bch-section{padding:64px 0}
-.bch-section.alt{background:var(--b-powder-lt)}
-.bch-center{text-align:center}
-.bch-script{font-family:'Parisienne',cursive;font-weight:400;color:var(--b-coral);line-height:1.1}
-.bch-label{font-family:'Caveat',cursive;font-weight:600;color:var(--b-navy);font-size:22px;line-height:1.2;display:block}
-.bch-h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--b-teal);font-size:clamp(28px,6.5vw,44px);line-height:1.15;margin:4px 0 12px}
-.bch-h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--b-teal);font-size:22px;line-height:1.25;margin:0 0 6px}
-.bch-lead{font-size:20px;line-height:1.55;color:#33415c;max-width:600px;margin:0 auto}
-.bch-body{font-size:18px;line-height:1.55;color:#33415c;margin:0}
-.bch-head{margin-bottom:36px}
-.bch-wave{display:block;width:120px;height:14px;margin:6px auto 0;color:var(--b-teal);opacity:.55}
-
-/* Buttons */
-.bch-btn,.bch-btn-ghost,.bch-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 30px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;border:2px solid transparent;-webkit-tap-highlight-color:transparent}
-.bch-btn{background:var(--b-coral-btn);color:#fff;box-shadow:0 8px 22px rgba(220,90,67,.28)}
-.bch-btn:hover{background:#c94d37;transform:translateY(-2px)}
-.bch-btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.8)}
-.bch-btn-ghost:hover{background:#fff;color:var(--b-navy)}
-.bch-btn-outline{background:transparent;color:var(--b-navy);border-color:var(--b-navy)}
-.bch-btn-outline:hover{background:var(--b-navy);color:#fff}
-.bch-cta-row{display:flex;flex-direction:column;gap:12px;margin-top:32px;align-items:stretch}
-.bch-cta-row.center{align-items:center}
-.bch-cta-row .bch-btn,.bch-cta-row .bch-btn-ghost,.bch-cta-row .bch-btn-outline{width:100%;max-width:340px}
-
-/* 1. Hero */
-.bch-hero{position:relative;min-height:calc(100svh - 60px);display:flex;align-items:flex-end;background-size:cover;background-position:center 45%;color:#fff;overflow:hidden}
-.bch-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,31,60,.2) 0%,rgba(13,31,60,.5) 40%,rgba(13,31,60,.9) 100%)}
-.bch-hero-inner{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto;padding:0 20px 56px;text-align:center}
-.bch-hero .bch-label{color:#fff;font-size:24px;opacity:.95}
-.bch-hero h1{font-family:'Parisienne',cursive;font-weight:400;color:var(--b-coral-lt);font-size:clamp(54px,15vw,112px);line-height:1.02;margin:6px 0 14px;text-shadow:0 2px 24px rgba(13,31,60,.45)}
-.bch-hero-sub{font-size:21px;line-height:1.45;max-width:520px;margin:0 auto;color:rgba(255,255,255,.95)}
-.bch-hero .bch-cta-row{align-items:center}
-
-
-.bch-icon{width:68px;height:68px;border-radius:50%;background:var(--b-powder-lt);border:1px solid var(--b-powder);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--b-teal)}
-.bch-icon svg{width:34px;height:34px}
-
-/* 3. Cruise cards */
-.bch-cards{display:grid;gap:22px;grid-template-columns:1fr}
-.bch-card{background:#fff;border:1px solid var(--b-powder);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(13,31,60,.06)}
-.bch-card-img{position:relative;aspect-ratio:4/3;background:var(--b-powder)}
-.bch-card-img img{width:100%;height:100%;object-fit:cover}
-.bch-badge{position:absolute;top:14px;left:14px;background:var(--b-coral-btn);color:#fff;font-family:'Caveat',cursive;font-weight:600;font-size:20px;line-height:1;padding:8px 14px 9px;border-radius:999px;box-shadow:0 6px 16px rgba(13,31,60,.2)}
-.bch-badge.teal{background:var(--b-teal)}
-.bch-card-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
-.bch-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 12px;flex-wrap:wrap}
-.bch-card-meta .bch-label{font-size:20px}
-.bch-price{font-family:'Playfair Display',Georgia,serif;color:var(--b-navy);font-size:15px}
-.bch-price strong{font-size:26px;font-weight:500}
-.bch-tagline{font-size:18px;font-style:italic;color:#33415c;margin:0 0 10px}
-.bch-list{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:8px}
-.bch-list li{position:relative;padding-left:22px;font-size:18px;line-height:1.4;color:#33415c}
-.bch-list li::before{content:'';position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--b-coral)}
-.bch-card .bch-btn{margin-top:auto;width:100%}
-.bch-fine{font-size:16px;font-style:italic;color:#5a6782;text-align:center;max-width:720px;margin:26px auto 0;line-height:1.55}
-.bch-fine a{color:var(--b-teal);font-weight:500}
-
-/* 4. Add-ons */
-.bch-addons{display:grid;gap:16px;grid-template-columns:1fr}
-.bch-addon{background:#fff;border:1px solid var(--b-powder);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column}
-.bch-addon .bch-icon{margin:0 0 14px;width:56px;height:56px}
-.bch-addon .bch-icon svg{width:28px;height:28px}
-.bch-addon-price{margin-top:12px;font-family:'Caveat',cursive;font-weight:600;font-size:22px;color:var(--b-coral-btn)}
-.bch-addon-price a{color:var(--b-teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-
-/* 5. Partner perks */
-.bch-perks-script{display:block;font-size:clamp(34px,8vw,46px);margin:0 0 2px}
-.bch-perks-lead{font-size:21px;line-height:1.55;color:#33415c;max-width:880px;margin:0 auto}
-.bch-coming{max-width:640px;margin:0 auto;background:linear-gradient(135deg,var(--b-powder) 0%,#fff 100%);border:1px dashed rgba(28,127,128,.45);border-radius:18px;padding:30px 22px;text-align:center}
-.bch-coming p{font-size:22px;line-height:1.45;color:var(--b-navy);margin:0}
-.bch-perks-live[hidden]{display:none}
-.bch-partners{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;max-width:1000px;margin:0 auto}
-.bch-partner{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit}
-.bch-partner-logo{width:100%;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--b-powder);border-radius:14px;padding:12px;font-family:'Caveat',cursive;font-size:18px;color:#5a6782;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.bch-partner-logo{position:relative}
-.bch-partner-logo img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain}
-.bch-partner-name{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--b-teal);font-size:14px;line-height:1.25}
-.bch-partner:hover .bch-partner-logo,.bch-partner:focus-visible .bch-partner-logo{transform:translateY(-3px);border-color:var(--b-teal);box-shadow:0 10px 24px rgba(13,31,60,.10)}
-.bch-partner .bch-label{font-size:19px;margin-top:8px}
-.bch-cta-row .bch-btn.bch-btn-wide{max-width:none;letter-spacing:.1em;padding-left:22px;padding-right:22px;white-space:nowrap}
-.bch-perks-note{font-size:17px;font-style:italic;color:#5a6782;text-align:center;max-width:560px;margin:22px auto 0}
-
-/* 7. Reviews */
-.bch-stars{color:var(--b-coral);letter-spacing:3px;font-size:18px}
-.bch-rating-line{font-family:'Caveat',cursive;font-weight:600;font-size:24px;color:var(--b-navy);margin-top:6px}
-.bch-reviews{display:grid;gap:16px;grid-template-columns:1fr}
-.bch-review{background:#fff;border:1px solid var(--b-powder);border-radius:16px;padding:26px 24px}
-.bch-review p{font-size:19px;line-height:1.5;font-style:italic;color:#33415c;margin:12px 0 14px}
-.bch-review .bch-label{font-size:21px}
-
-/* 8. Gallery */
-.bch-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.bch-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:var(--b-powder)}
-.bch-tag{font-family:'Caveat',cursive;font-weight:600;font-size:24px;text-align:center;margin-top:18px}
-.bch-tag a{color:var(--b-teal);text-decoration:none;border-bottom:2px solid var(--b-coral)}
-
-/* 9. FAQ */
-.bch-faq{max-width:760px;margin:0 auto}
-#page-bachelorette .faq-item{border-bottom:1px solid var(--b-powder)}
-#page-bachelorette .faq-question{font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--b-navy);padding:20px 0;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:none;cursor:pointer}
-#page-bachelorette .faq-icon{color:var(--b-coral);border-color:var(--b-coral);font-style:normal;flex-shrink:0}
-#page-bachelorette .faq-answer-inner{font-size:18px;line-height:1.6;color:#33415c;padding:0 0 20px}
-#page-bachelorette .faq-answer-inner a{color:var(--b-teal);font-weight:500}
-
-/* 10. Final CTA */
-.bch-final{position:relative;padding:110px 0;background-size:cover;background-position:center;color:#fff;text-align:center}
-.bch-final::before{content:'';position:absolute;inset:0;background:rgba(13,31,60,.62)}
-.bch-final .bch-wrap{position:relative;z-index:1}
-.bch-final .bch-script{color:var(--b-coral-lt);font-size:clamp(46px,12vw,92px);margin:0 0 10px;text-shadow:0 2px 20px rgba(13,31,60,.4)}
-.bch-final .bch-lead{color:rgba(255,255,255,.92)}
-.bch-final .bch-text{display:block;margin-top:18px;font-family:'Caveat',cursive;font-size:22px;color:#fff}
-.bch-final .bch-text a{color:var(--b-coral-lt);text-decoration:none;border-bottom:1px solid currentColor}
-
-/* Larger screens */
-@media(min-width:560px){
-  .bch-addons{grid-template-columns:1fr 1fr}
-  .bch-cta-row{flex-direction:row;justify-content:center;flex-wrap:wrap}
-  .bch-cta-row .bch-btn,.bch-cta-row .bch-btn-ghost,.bch-cta-row .bch-btn-outline{width:auto}
-}
-@media(min-width:760px){
-  .bch-section{padding:96px 0}
-  .bch-cards{grid-template-columns:1fr 1fr;gap:28px}
-  .bch-reviews{grid-template-columns:repeat(3,1fr)}
-  .bch-partners{grid-template-columns:repeat(6,1fr);gap:18px}
-  .bch-partner .bch-label{font-size:21px}
-  .bch-partner-name{font-size:17px}
-  .bch-gallery{gap:12px}
-  .bch-hero{align-items:center;min-height:calc(100vh - 70px)}
-  .bch-hero-inner{padding:80px 32px}
-  .bch-wrap{padding:0 32px}
-}
-@media(min-width:1024px){
-  .bch-addons{grid-template-columns:repeat(4,1fr)}
-}
-
 </style>
 </head>
 <body>
@@ -1094,7 +944,6 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
     <button class="nav-link active" data-page="home" onclick="navigate('home')">Home</button>
     <button class="nav-link" data-page="charters" onclick="navigate('charters')">Charters</button>
     <button class="nav-link" data-page="events" onclick="navigate('events')">Events</button>
-    <button class="nav-link" data-page="bachelorette" onclick="navigate('bachelorette')">Bachelorette</button>
     <div class="nav-dropdown">
       <button class="nav-dropdown-trigger" onclick="navigate('about')">About <span class="nav-caret">▾</span></button>
       <div class="nav-dropdown-menu">
@@ -1113,7 +962,6 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
   <button class="mobile-nav-link" onclick="navigate('home');closeMobileMenu()">Home</button>
   <button class="mobile-nav-link" onclick="navigate('charters');closeMobileMenu()">Charters</button>
   <button class="mobile-nav-link" onclick="navigate('events');closeMobileMenu()">Events</button>
-  <button class="mobile-nav-link" onclick="navigate('bachelorette');closeMobileMenu()">Bachelorette</button>
   <button class="mobile-nav-link" onclick="navigate('about');closeMobileMenu()">About</button>
   <button class="mobile-sub" onclick="navigate('about');closeMobileMenu()">Our Story</button>
   <button class="mobile-sub" onclick="navigate('menu');closeMobileMenu()">Menu</button>
@@ -1137,7 +985,6 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
           <div class="footer-links">
             <button class="footer-link" onclick="navigate('charters')">Charters</button>
             <button class="footer-link" onclick="navigate('events')">Events</button>
-            <button class="footer-link" onclick="navigate('bachelorette')">Bachelorette</button>
             <button class="footer-link" onclick="navigate('about')">Our Story</button>
             <button class="footer-link" onclick="navigate('menu')">Menu</button>
             <button class="footer-link" onclick="navigate('faq')">FAQ</button>
@@ -1217,9 +1064,9 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
     <h2 class="section-title">Crafted <em>Experiences</em><br>on the Water</h2>
     <p class="section-sub">From sunset cruises to private celebrations — every charter is tailored to you.</p>
     <div class="experience-grid">
-      <div class="exp-card">
+      <div class="exp-card" onclick="navigate('contact')">
                 <div class="exp-card-img">
-          <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Susnset-Lauren-Finn-clean.jpg" alt="Block Island Day Trip">
+          <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Susnset%20Lauren%20Finn.webp" alt="Block Island Day Trip">
         </div>
         <div class="exp-card-body">
           <div class="exp-card-title">Block Island Day Trip</div>
@@ -1233,9 +1080,9 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
           </div>
         </div>
       </div>
-      <div class="exp-card">
+      <div class="exp-card" onclick="navigate('contact')">
                 <div class="exp-card-img">
-          <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/nothing-beats-newport-clean.jpg" alt="Half-Day Charter">
+          <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/nothing-beats-newport.jpg" alt="Half-Day Charter">
         </div>
         <div class="exp-card-body">
           <div class="exp-card-title">Half-Day Charter</div>
@@ -1249,9 +1096,9 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
           </div>
         </div>
       </div>
-      <div class="exp-card">
+      <div class="exp-card" onclick="navigate('contact')">
                                         <div class="exp-card-img">
-          <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/47_sunset_crew_snacks.jpg" alt="Sunset Cruise">
+          <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Sunset%20Cruise%20-%20Home.jpg" alt="Sunset Cruise">
           <span class="exp-card-img-label" style="display:none"></span>
         </div>
         <div class="exp-card-body">
@@ -1604,7 +1451,7 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
     <!-- Bachelorette -->
     <div class="ev-card">
       <div class="ev-card-img" style="background:#162d52">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/33_bachelorette_captioned_hats-clean.jpg" alt="Bachelorette Party">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/33_bachelorette_captioned_hats.jpg" alt="Bachelorette Party">
       </div>
       <div class="ev-card-body">
         <div class="ev-card-eyebrow">Girls Trip</div>
@@ -1630,7 +1477,7 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
     <!-- Birthday -->
     <div class="ev-card">
       <div class="ev-card-img" style="background:#0f2240">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/a-fun-birthday-trip-out-clean.jpg" alt="Birthday">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/a-fun-birthday-trip-out.jpg" alt="Birthday">
       </div>
       <div class="ev-card-body">
         <div class="ev-card-eyebrow">Celebrations</div>
@@ -1682,12 +1529,12 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
     <!-- Graduation -->
     <div class="ev-card">
       <div class="ev-card-img" style="background:#162535">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/43_group_tower_flag-clean.jpg" alt="Graduation">
+        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/43_group_tower_flag.jpg" alt="Graduation">
       </div>
       <div class="ev-card-body">
         <div class="ev-card-eyebrow">Milestones</div>
         <h3 class="ev-card-title">Graduation Celebration</h3>
-        <p class="ev-card-desc">A milestone worth celebrating on the water. Celebrate your graduate and their crew in style with a private Newport harbor cruise they'll never forget.</p>
+        <p class="ev-card-desc">Cap, gown, and the open sea. Celebrate your graduate and their crew in style with a private Newport harbor cruise they'll never forget.</p>
         <button class="ev-card-btn" onclick="navigate('contact')">Book Graduation</button>
       </div>
     </div>
@@ -1784,269 +1631,6 @@ footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:
 
   <div id="footer-events"></div>
 </div>
-<!-- ══════════════ BACHELORETTE PAGE ══════════════
-     PHOTO SLOTS: every image on this page is marked "SWAP". To change one, upload
-     the new photo to the NBA-Images repo and replace the file name after /main/.
--->
-<div id="page-bachelorette" class="page">
-
-  <!-- 1. HERO  (SWAP: background-image) -->
-  <section class="bch-hero" style="background-image:url('https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/33_bachelorette_captioned_hats.jpg')" aria-label="Newport bachelorette party cruises">
-    <div class="bch-hero-inner">
-      <span class="bch-label">Newport bachelorette party cruises 🥂</span>
-      <h1>Last Sail Before the Veil</h1>
-      <p class="bch-hero-sub">Private bachelorette cruises on Newport Harbor for up to 12 guests.</p>
-      <div class="bch-cta-row">
-        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Your Cruise</a>
-        <button class="bch-btn-ghost" type="button" onclick="bchScrollTo('bch-cruises')">See the Options</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. CHOOSE YOUR CRUISE -->
-  <section class="bch-section alt" id="bch-cruises">
-    <div class="bch-wrap">
-      <div class="bch-head bch-center">
-        <span class="bch-label">Choose your cruise ⚓</span>
-        <h2 class="bch-h2">Bachelorette Cruises in Newport, RI</h2>
-        <p class="bch-lead">From a golden-hour toast to a Block Island bachelorette day trip, pick the cruise that fits your crew.</p>
-      </div>
-      <div class="bch-cards">
-
-        <article class="bch-card">
-          <div class="bch-card-img"><!-- SWAP --><img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Bachelorette%20-%20Events.png" alt="Bachelorette group toasting on a Newport sunset cruise"><span class="bch-badge">★ Most Popular</span></div>
-          <div class="bch-card-body">
-            <h3 class="bch-h3">Sunset Sip &amp; Sail</h3>
-            <div class="bch-card-meta"><span class="bch-label">2 hours</span><span class="bch-price">from <strong>$499</strong></span></div>
-            <p class="bch-tagline">Our most popular bachelorette cruise.</p>
-            <ul class="bch-list">
-              <li>Golden-hour cruise past the harbor, Fort Adams and the mansions</li>
-              <li>Refreshments included</li>
-              <li>Bring your bubbly for a champagne toast</li>
-            </ul>
-            <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/items/621979/?full-items=yes&flow=1423279">Book This Cruise</a>
-          </div>
-        </article>
-
-        <article class="bch-card">
-          <div class="bch-card-img"><!-- SWAP --><img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/41_couple_floats_cove.jpg" alt="Floating in a quiet cove on a half-day Newport cruise"></div>
-          <div class="bch-card-body">
-            <h3 class="bch-h3">Half-Day Bach Bash</h3>
-            <div class="bch-card-meta"><span class="bch-label">4 hours</span><span class="bch-price">from <strong>$799</strong></span></div>
-            <ul class="bch-list">
-              <li>Swimming, tubing, rock jumping and hidden coves</li>
-              <li>Custom itinerary built around your group</li>
-              <li>Add lunch, like our 6 lobster rolls for $195</li>
-            </ul>
-            <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/items/621972/?full-items=yes&flow=1423279">Book This Cruise</a>
-          </div>
-        </article>
-
-        <article class="bch-card">
-          <div class="bch-card-img"><!-- SWAP --><img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Block%20Island.jpg" alt="Block Island bachelorette day trip by private boat"><span class="bch-badge teal">The Ultimate Day</span></div>
-          <div class="bch-card-body">
-            <h3 class="bch-h3">Block Island Escape</h3>
-            <div class="bch-card-meta"><span class="bch-label">8 hours</span><span class="bch-price">from <strong>$1,350</strong></span></div>
-            <p class="bch-tagline">The ultimate Block Island bachelorette day trip.</p>
-            <ul class="bch-list">
-              <li>A full day by private boat to Block Island</li>
-              <li>Beach time and lunch on the island</li>
-              <li>Time to explore before cruising home at the end of the day</li>
-            </ul>
-            <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/items/719583/?full-items=yes&flow=no">Book This Cruise</a>
-          </div>
-        </article>
-
-        <article class="bch-card">
-          <div class="bch-card-img"><!-- SWAP --><img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Morning%20Cruise%20-%20Home.JPEG" alt="Calm morning recovery cruise on Newport Harbor"></div>
-          <div class="bch-card-body">
-            <h3 class="bch-h3">Recovery Cruise</h3>
-            <div class="bch-card-meta"><span class="bch-label">1.5 hours</span><span class="bch-price">from <strong>$349</strong></span></div>
-            <ul class="bch-list">
-              <li>A slow, easy morning on the water</li>
-              <li>Coffee and breakfast from a local café</li>
-              <li>The perfect Sunday-morning reset</li>
-            </ul>
-            <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/items/719313/?full-items=yes&flow=no">Book This Cruise</a>
-          </div>
-        </article>
-
-      </div>
-      <p class="bch-fine">Prices are for up to 6 guests. Each additional guest is $100, up to 12 total. A fuel charge may apply to Block Island trips. Groups of 7–12 have a different booking process. <a href="#bareboat-charter">See our FAQ for details.</a></p>
-    </div>
-  </section>
-
-  <!-- 4. MAKE IT A PARTY (add-ons) — fill in the [price] placeholders -->
-  <section class="bch-section">
-    <div class="bch-wrap">
-      <div class="bch-head bch-center">
-        <span class="bch-label">Add-ons 🎉</span>
-        <h2 class="bch-h2">Make It a Party</h2>
-      </div>
-      <div class="bch-addons">
-        <div class="bch-addon">
-          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7c4 2 8 3 13 3s9-1 13-3M6 8.5l2 7 3-5.5M13 10l2 7 2-7M19 10l2 7 3-6M3 7v0M29 7v0"/></svg></div>
-          <h3 class="bch-h3">Bach decor kit</h3>
-          <p class="bch-body">Banner, sashes and a backdrop for photos.</p>
-          <div class="bch-addon-price">[price]</div>
-        </div>
-        <div class="bch-addon">
-          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="17" r="5"/></svg></div>
-          <h3 class="bch-h3">Professional photographer</h3>
-          <p class="bch-body">A local photographer on board for the whole cruise.</p>
-          <div class="bch-addon-price">[price]</div>
-        </div>
-        <div class="bch-addon">
-          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c1 2 2.5 3 4 3s3-1 4-3l7 4-3 6-3-1.5V27H11V13.5L8 15 5 9z"/></svg></div>
-          <h3 class="bch-h3">"Bride Crew" sweatshirts</h3>
-          <p class="bch-body">Order matching custom sweatshirts in advance and pick them up at the dock.</p>
-          <div class="bch-addon-price">[price]</div>
-        </div>
-        <div class="bch-addon">
-          <div class="bch-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v8a3 3 0 0 0 6 0V4M12 4v24M22 28V4c-3 2-4 6-4 10h4"/></svg></div>
-          <h3 class="bch-h3">Food &amp; drinks</h3>
-          <p class="bch-body">Lobster rolls, sushi platters, charcuterie and more from Newport favorites.</p>
-          <div class="bch-addon-price"><a onclick="navigate('menu')">See the menu →</a></div>
-        </div>
-      </div>
-      <div class="bch-cta-row center">
-        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Now</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. PLAN THE WHOLE WEEKEND (partner perks)
-       Partners are live below. To swap a name for a logo, replace the
-       <span class="bch-partner-name">...</span> in that slot with <img src="LOGO-URL" alt="Partner name">.
-       To go back to the "coming soon" state, replace the bch-perks-live block with:
-       <div class="bch-coming"><p>Exclusive Newport partner perks coming spring 2027.</p></div>
-       Wording rule: logos/names only, no offers listed anywhere. -->
-  <section class="bch-section alt">
-    <div class="bch-wrap">
-      <div class="bch-head bch-center">
-        <span class="bch-script bch-perks-script">Partner Perks</span>
-        <h2 class="bch-h2">Plan the Whole Weekend</h2>
-        <p class="bch-perks-lead">Book your cruise with us and unlock exclusive perks at some of Newport's favorite spots — think special pricing and complimentary extras at our partner spa, nail salon, restaurants and places to stay. Your perk card arrives with your booking confirmation.</p>
-      </div>
-      <div class="bch-perks-live">
-        <div class="bch-partners">
-        <a class="bch-partner" href="https://thebodhispa.com/" target="_blank" rel="noopener noreferrer" aria-label="Bodhi Spa (opens in a new tab)">
-          <span class="bch-partner-logo"><span class="bch-partner-name">Bodhi Spa</span></span>
-          <span class="bch-label">Spa</span>
-        </a>
-        <a class="bch-partner" href="https://www.instagram.com/mirandanails.art/" target="_blank" rel="noopener noreferrer" aria-label="Miranda Nails (opens in a new tab)">
-          <span class="bch-partner-logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAIAAAD2HxkiAABypUlEQVR42u2953obV7I13AQaGY0MkACjkiXL45nznCs8N3gm2Mf2WLIoMSLn0Mj4fqzX66vZuwGBAEiRUvcPPRKE0GHXrqpVq1btLRYLwz3cwz2+3OFxb4F7uIdrhO7hHq4Ruod7uIdrhO7hHq4Ruod7uIdrhO7hHq4Ruod7uIdrhO7hHq4Ruod7uMfDHqZ7Cx7DAd7S3t7eXT+C404fdA/XCN3DwZxoUavNSRreso/syjhdI3eN8Nsywvl8vlgsPB6P1+td02il88SffHGxWOzt7T2k5czn8wf+RdcI3WP3ixiWs2x9w9JgZrPZjBaIg15rTY96V+e87Nx4hvjT4/G4duga4dcZqcJJ0rRM01RySOkDHzh6lObq+F/SV7uHa4SP9Njb2/N4PLQ03UNKI1zhLfVYdCc2qduYjH6lpSkGiRdnsxmv0TVF1wgf7yEd3YqQjyse78f65oq/V59D6+JOIVNT5XcdQZ1dhcquEbrHfTlDLlOZ73k8nvl8Pp/PR6PRZDKxbXs4HE6nU6z++XxummYwGAyFQsFg0Ofz6b5050aoB5xwcbqxKbuDEqO6puga4eNN/2iEXq+Xi3UymXQ6nWaz2Wg0Wq3WYDCYTCZerzcej2ez2Ww2m0gk9vb2fD6fo0faSUQK4+GfcrOQ+wh/S/fMiK7dyodrhE+mdj+dTpErcqFPp9NWq/Xp06dyuTwcDsPhcKFQ8Hq9sVgM8eoy93VPy116P8bG0iylb1/mTt3DNcJHYW9cu1y1iDZZP/T5fOFwOBQKeTyewWBQLpd7vV4sFotGo5PJxDAMr9dL5INftTEwowAt0rkp38Z3EoDBmeiFUHpRHu7Td7mjj5E0gzyQ5gQ7RFkiEAjADhFzTiaTyWQynU5hgaZpInxVwJIdLncJySg2yV3DMYh1pBC4XtH1hI8IktGRfUShhmHMZjPYIXGaYDAYj8dTqdR0OjVNcz6f4z2KSSzLyjbeI5ZFmPDVJBso5yBflJUMNyF0jfDxQqMyntzb22MURxwyFApls9nBYLC3t2fbNoDT8XgMworH44FN3utC55fPZjPQdxAwL4NJZXT6pUgFrhG6x1p2qKdbKFHIV/x+fzKZHI/H4/G4UqmMx+N2u93pdGzbtiwLK57J5DoVyM+ekhI30n4Wi8V0OrVt2zAMv99vmqZjgUSnvLmBqGuEj9QIHe0EOAfivdlsBgwmHA6n0+lOp9NqtWzbbrVazWZzMBjMZjNWNe6byMaU1bbt8Xjs9XqRrwYCAZ4DPLnr91wjfGLOUIIx8GOwqPl8PplMBoPBaDQyTTMejyeTydvb22632+12W61Wr9cbj8d+v193X5utfiX301NNnNV4PK7Var1eD5WSdDqdTCbD4TA9MC9Hwr/Mcl3LdI3QeDygqALo80VGpIj9hsOhZVmhUCgej1uW1Wg0BoNBs9mEVwyFQnJlk+B2Hwkhjtls1mw2Ly4u+v2+ZVknJycnJycHBwfRaJRtWRKkccPRb90IV7TnKFu+LBjgxel0CmOQdTBpLSuiys92EiKEo/fTT0aiHcBIk8lkNput1+uIS5vNJiqHcIY7XOtKr4ZsHcSpom55e3vr9Xqr1Wqv15tMJoVCIRKJEK1hRC2hGmW70dHdb4RYY35rvbPKc1VWmAy0uMiwhmaz2XQ6lbVmCc3TLDczQumvmAfq/bv4IdM0Q6FQOp3e39+vVCrdbrfX6yEiHY1Gfr9/GY9s+2SVRsia5Hg8tm273W5Xq9XxeDyZTCKRSCKRgCcEksQP8rNMdCV6ZKyUGviKTdF0BV2UB6/DiVjHqIYzT1MgxM0qcrq1KIU1vA2QDBDR2WyGQkUgEEin05Zl+Xy+6XQ6GAz6/f54PFZa+HZSJNTvG5K90WjU7XZJZ/X5fMFgMBwOh8NhND1i54IPXCwWPp/PNE2ekmS6OSai30jGaH5rCOSybgAdkyQbC+seLkhZIqsbCNY5GIjqdXBpn+PxeDAY2LaNkwkGg16v17Is5If9fn84HPZ6Pdu2p9MpI9LNnPMKKQ36/MViMRqNms1mpVIplUrtdtvj8ezv73/33XevX78+Pj6Ox+MwVDB7RqPR3t4eAlQZV69ICu67Ocs1wi/j/XTuvx71yeAQmz26h7xebyAQwF4uLUfBKow7EsEcV6FS5sZSHo1GOA2S1CKRSCQSCYVCsM92u93r9VKpFI1wJ6iMjLpN08RONJ/P+/1+pVK5vr6uVqvT6TQWix0dHZ2dnR0fH2cyGb/fP51O4QCn02mn0xmNRsCT/H6/1+tVvKLSYyEj/K/eMX5zRqgzHuXb4PdQdwY/czAYIN2aTqeBQCAajVqWFYlEsJKw2SOskpzPDWCPFcDpfD5HUGeaps/nI+oYCoUsywqHw41Go9vt1uv1Vqu1v78fCoU2BmZ0r84LlL56OBw2Go3b29tisdjr9Xw+XyaTSafT0WgUd4YIFqy31+uVSqXxeByJREC7w5vpV3V+3EO2g7hG+GXqAbrxUEZpNBph/wbg0Wg0sMoNw4hEIslkMpVKJZPJWCwWDocdm+uMXUg/ETiVRhgIBEAZhWdGROrz+YbDYbPZbLfbw+EQISs7G7bRlVASQlb5ut1uqVS6ubmp1+vz+TyZTB4cHCQSCZ/Ph7PF2+C3/X7/fD5vNBrX19fT6TSZTJ6dnT179mx/fz8SiXi9Xpyw491TFDRcT/iV8MIIl89mM2IhWASAQBCCwgd2Oh1009br9V6vt1gsIpFIOp0+Ojo6PT0tFAqWZWEZbW+BSkbEFT+bzYDKLBYLhHBsrbAsK5lMWpZl23a/3+90Ov1+H8bAAA/h6zaxg6wozOfzwWBQqVQuLy+LxaJt2+FweH9//+DgIBaL8Z1AkgDVIJ0ejUa3t7eVSiUajdq2DdNKp9OhUAiGuiJC+bor+9+cEXJlK7U47N/D4bDf79u2PRqNkGjB/4RCoXA43Ov1ms1muVwuFoutVgsQiM/nwzLasiSgtyDxO2ez2XA4HA6H8M/AJGGZhmGEw+FgMGgYRr/fb7fb3W53NBqh3Um5zG3KqqxeTiaTdrt9c3NzeXnZaDRM08xkMoVCIZ1OB4NBxhc4VTpkMA2azSYqGe12u9/vDwaDaDRKVQ6lSLhzmNc1wscocEa8FKuk3++3Wq1+vz+fz7GFB4NBMpX7/X6xWPz06dP19XW73b66uvL7/UjJfD4fsBD4w3UEfPW1ju4HIpA8PThn27bROWGaJlgygUAAhXJkX1jljUaj2Wzu7++Hw2GcErortsexcFHYDur1+s3NTalUGo1GCAry+XwsFsONoscGjmUYRq/Xq1arlUql0+ns7e0lk8lCoQDPGQwGQf7WG6DWkTx1jfBJKrjojA0U2TqdDhbKeDy2LKtQKKRSKQAwMInpdIr1bVnW77//3ul0bm5uEokEMkN4HuQ2dzVCfFBxWZKpgwgZojLz+Xw4HIIzjcYlaD2ZpolwFOlrIpFg9rgNd9T4z3L5bDbrdDooS3Q6HdM09/f3j4+Ps9msx+NB4ABPSPATseunT5+KxeJsNsvn82/fvv3xxx+fPXuGnUJh1azuLHGN8KsySDz1yWTS7XYrlcrt7e3V1VWlUvF4PKenp/l8PhKJSAIkwk7TNLEQEZpeX1/ncrn9/f14PL4rNUGl/xVGCIcWDAYBP8K0sDsEAoFer1epVNBY2Ol02u12NptFLXGHxdXZbNbv92u1WqlUajab0+k0nU4fHh4WCoVwOAxHLfEVwMv1ev3y8vLy8rLdbluW9eLFi++///7Zs2eZTEb2K6/Gjb/uPgzzW+sVks01aALodDrlcvni4gICSn6/PxQKdbtdkLAA9MFCoG52dHRULBYrlUqlUqnVapVKBRGsrB9uoGKmZ5W0QES5wWAwkUjkcrlwOMxmX9M08YZGozEcDrGntNvtwWCA9kJFvftOpyRjQgSijUajWCyWy+XBYBAKhXK5HLJBoDWQe5O87Xa7fXl5+eHDh1KptFgsDg4OXr58eXZ2lkgkANUAHtMN75vi0JjfbMeQAn+jWWEwGPR6vWKxWCwW0+m0z+cLBAIIWWEGfr8f2z8yw8FggD/JNd1+m5CySPhpGGEgEIjFYqlUCjCMLGAMh8P9/f16vQ4IF9gM2gs39iSKPaBgU6/XS6VSrVabzWbJZDKfz2ez2Ugk0u/3UUSBc6ZaXL1e//Tp06dPn5rNZjQaLRQKz549y+VygUBAb/JYlv599V0X5rfcuYcgMxKJZLNZ4B/9fh+Z4R9//GFZVjAYzOVyoEEi2/H7/exggOQZHKY+HGKdFc9ITwnJaIQ4K3hj5H4IMrkuUYiLRqOoW8IIsS9MJhNkqsvIeuuTB8Cba7fb5XK5VCp1u12fz5fNZvP5fDKZDAQCiAUUt2bbdrlcvry8LJfLMNqjo6ODgwO4aKBfSu3k22z/Nb/ZHnYqo6DYDVojGNLNZvPjx4/gdsRiMSwa7PRwiaDORKNR8Mi2pI/qFsgJRwplTAZ7KIXj78BpI5HI3t4eMN5OpzMcDiHLvf2ahrNFeaZerw+HQ/Rw7O/vg/XCLYMRwXw+R858e3vb7/ej0ejR0dHh4WEikQCWix1Q711SqvNrwjNPOl41v1kfyDQsGAzCqLxe73g8Hg6HwPrPz88zmUwikfD7/Qif2BAAAwiFQrPZLBqNBgIBWWW+E7C+rJmD9PHpdArde0R6zk/xz0qm1+sFrxp9hkCSNoMZpdI24atqtdrtdr1ebyKRyGaz6XQ6EolMJhOKWSA3Bk8NtcR6ve7xePL5/PPnz9FkyAKmwh11zAOVHmXd2BwlcJ5WL6LpjkPi4s7lcuPxGLDnhw8fisXi+/fvE4lEOBzO5/OoVZALYhhGLBaLxWL5fN6yLLqCbR680u6I4iQsCvUJYDDIAxVaCa8CRnhzc5NMJuFqIBm88V2azWaDwaDRaJTLZWSDqVQql8tlMhnLsoAM0QGiZLpYLOr1+sePH6+urgaDAXhqZ2dnmUwGVZPVTNENbMn1hE/SE+rPDxng2dkZgq5arXZxcQFLQ9Ll8/kmkwnKdGCKAGywLItNT4TpVywLR0kLfIOUSLJtu1qtXl1dwZmYpjkej0FDIbjPNgvZhdztdovFYiwWQ/gKb49Mck0XzVZjliVub28haRMKhfL5/NHRUSaTIVMcWTGpraPRqFgsnp+fl8tlj8dzcHBwdnZWKBSi0ajszV9Rmdi+l/cJmaWrMWNw9RuGEQ6Hc7ncs2fPqN1yfn4Oujb4H8i4ut2ux+NJpVKSM+k4DWIdkIayEVg37DqHklq1Wm00GqhPwBPqvT/4ab/fjwYFEND7/T6a7mVnw113q9lsBq729fU1uNrxePzw8BAUGbY1wRmio3c+n6M2CDe4v79/cnJydHSEDkOE9EoivWZniQvMGF/9wGp4m1gsdnp62uv1Op3O+fl5pVJBcggiW6vVur29bbfbfr8/HA4nk0mUvNhzxJ1etsM5ZjVSokbRqmE3PYVtCP3LWA7bB37I5/MlEomTk5NIJAJIBtksPrU+XKSodYApitoghKT29/fJFOVVIGvFPtXtdq+urs7Pz+v1us/nOzw8RMMEOAZEercnEhifk+h3jfBRCz3pz484RCAQ2N/fBxiIPqZisfju3bvFYhGNRrvdLpYjWKPdbhdqDnKSrhJrKdo20snoqtvSxaH2kE6nA4EAupaAALGSTiARsp9gyRweHk4mEzBpotFoJBJBe+Sa6L+iqdFqtYrF4u3tbaPR2NvbS6fThUIhm81Go1FWF6gOjvyw0Wi8f//+8vJyNBpls9lnz56dnp6CWUrgd1cJhX5Rbk74JAVmlJEmkI04Ojqq1+to1el0Op8+fcISJGet0+l0u91Op1Ov16H1AqUJyjfcqVyhdPFgTYfDYSAZw+EQqp7oOVDEpiiPD9BSipqRRX2npYlvQOB9c3Nzfn5+dXXV6/Xi8fjBwQFqgyQMILDEn7g5l5eX5+fntVrN5/Pl8/mzs7P9/X3Ay98CG9s1wnWlbJcNf2Y/eDwePz4+fvHiRbfbvbm5qVare3t74HZjwTUajWq1Wi6Xr6+vs9nswcHBwcFBOp2Ox+PszZH5m94UJ72TtCi6QfDCLctCCAc+HWB9cOhkyR7ST5JzQ/vUZ5Wt3g7YdnR7e3t+fn5xcVGtVoEG7+/vZ7NZqkuxGRdeET3Q4GpPp9NcLgcWLrJHliUkIeGuZDrHzmnHzc4NR5+8ofp8vlwu9+rVK0hcl8vl6XSKIYGZTCYSiRiGUa1WwRS7vb29vr7O5/OHh4f7+/tUedDZKjpFRl9ATMkgxBIKhRzNiVAQ9w7JPtE1Qu+KVKFrESjUdDoFdQFahtgIpJY2GuobjcbV1dXV1VWn04lGo6enpy9evADlSOlLdFQ6XGd2lcsd/XqKE46aYpLYvVgsLMs6PT1F506z2ex0OrVa7eDgIB6P5/P5RCIRj8dROsOfpVKpWCwWCgWYYjKZRIhIYoCEBJetJ8mZ5krVk0bZ37BCZnuzbnScrd/vB0cP5fhoNBqPx8ErcuxvGI1G5XIZnSiGYezv77969ers7CwWi+mubwNe0Qp3p4sAPK3D+z//8z+uD1SsgswPsEan0yl8AnSKDg4ODg8Pc7lcIpEIBoNyUAR4m2CNoTzQ7XbREa+MsFWIIEqYKqep6G9Qxqc5ysbp7VF38jmyuw+BMQv0sVgMcS93FsMw0F2J7LHf7yeTyTdv3vz444+np6fIHhXQePXesY78voI564XHJ0RD/UaL9fpcTt1VIqNLp9Nv3rwBSnF7e3t5eYn07+zsLJvNoqm3Wq3WarVarQYh6mq1enFxAT2oTCaTy+Xy+bzH49GntTi6OL6OrE9frI7ULcdv2CwWBfElGo2irhCLxTqdDkIDliVINsI/R6NRu93GZBifz4faIHoyUfHffkCNo/7FMi6Ezj51jfDptTgZhgHSZigUOjk5sW27WCxCIuX3338HEnN4eBgOhxOJBNYfMsPb21tMhhgOh1C8jUajVD1zHEK4TOhJGUqxrNt9RXFss/WHn/b7/aDsxeNxiAsTK5J1lMVi0Wq1arVavV7vdrvQbjo6OioUCrFYjBrKyqzsDXYHPfLU6aP6JvskolPTNTk9qJPuBSyQk5OT169fl8vl9+/fX19f//7774VCIZFIWJYFqb9YLIZxZZlMBmIqgFjRapBIJCgGpXgtfd1IJXw91JRvWD0Aw3Giw13RqUAgEAqFYrEYlWNAvgFVbTAYgCJ3dXWFXntU84+OjlC0lBa4cSCqj45T1PjlrB4Ffd1G7tE1woezQ/0hkfyJLM7j8SQSiefPn1cqFQScFxcXv/32WyQSQZM4OgwxTf7g4AA5IRDFbDaLqBXTM5dBfEoit35J3ViDEb7xrCi2UKH0r8zxHo/H/X4fogSXl5eQUbMsK5fLYWMiJ0bh024DcurD5EgtgmGv6DVxjfCRkmaWMTDkzj2bzXw+X6FQePPmDfb7Xq/3xx9/QAbKNE1ghugnisfj2WwWShN+vx9CNZK6uWwYhuOsQqW7YtlEjTVnbNwpHJUVCLmySXyBLUGOoFarwQgxJBTt9iii6B/fGDJRODd4NOg+Y4swyzZPSKrU/DaHci5r5NNnIfCpx+Px09PTVqs1HA4vLi5KpRJA/MVigX4C+DpMjQbphLOclHFLyyyEQ/90JiQzHKkbv2w16ziqsREJ03FroAWi0x/Fw3A4jMu3LCsWi4E5BA6NY0lmAztkn4ocHQk7RwsoOEZQYb2r2I9boti2J2VZo6cyElSHsx31nhWtbrn6qX3YarVQPBwMBuPxeDQaIYNCN538CwJapaiwzGAcoXZ5So41wxVGKL36mm7BMR11hHxAHsAuA5+fSqXy+TyYQ5BsZcImz9wxD/+sWfLb0LFBoUTDMDgVo9PpUCrBERB6nL1O5tMar7sikJO95xKk/uzgJEZWUreXSRFnm8xms0AgkMlkjo+PwQup1WoMyQKBAGrZcuNfRizWHdRnm3ocew6WLWL9cu46jkbmxiu62mGE6MN8/fo1VMmj0Si6LtFtyNZHdk44am3JYQTLHjrH75DlaxjGZDKpVCq//vpruVyG8GQmk0EGy9BUKtk9wh588xGOTHJMHpQOA5occQLH6M6xhrtaEEGp1Mn3gKJpWVY0GoUoBggl0WhUCcDkfLX1cYLPyvttVvvaZrU5noNEZcERBw4M3WGYh1QTX9ZaKbe/ZWGqwr+lWDBanAeDwfn5+T/+8Y+///3v1Wo1l8slk8nT01NMKWXz1way6N+WESqUMaX9x7EziD3silynPs5BsWF8J/vQVzsrfXQ29nKOjLcs6/nz53/5y18g4wcoQjnhu9qM1K3QR/au6WNXDAnffr+X9FdpMz6fj0RtuEfS9BxVwBVqqzIjVT5TBrQokODjw+GwUql8+PDhX//619///vdPnz5NJpNQKNRoNEqlUiKRQJ8nRHpWUAUeA7HGfISQyQoMjc+JI2CpuRQIBGQsKhsFP1sMYJgkhXdlw54ERXw+Xzqd/u6770Kh0Hfffffdd99ls1kkIVRk2lhSSf6iskbXDFw/O+FMt2HlqtesIsgsgBWdcDjMMJU0dL2xWFHT0RmzyqXh21DjGQ6H3W4XHR6//fbbb7/9dnNzYxhGoVA4PT2NRCKYl8rYhB0t+khWHUf4Ita49xiUVXU7YXip6LXwcaLXptFo9Pt9v9+fy+VQHZ7/ebC/BuJo+B45h3D1QGb2yBtClw1ddmhiQl9vPp9Hy5+yu38WL1kxfI+Xz2hNBt6O3k8az7KKheyTklCtTPzkndG3EscwXn6VYySiT+FV2OfLRJnl/eFAOIziubi4OD8/R89Up9Pxer2Hh4dv3749OzsDtw4qyejwZLaiF0uMxyGuYT5OypgSpcjnjZs4HA5vbm4+fvzYbrchXhKPxzEKT1lwFMOku1u/h01KEnE1xONx7PdUGdyGGOm4I5C9zUuWvloJExztTd/dl/FmHceA3onwrfhYVvN0OEQnzS7LgZWyPiryjUbj48eP//73v9+/f39zc9Nut71e78HBwdHR0du3b7///vtcLjeZTDqdzng8brVaJP1IES3HQPTLIqXmY0NB9WxNhqC0sWaz+e7du19++aXf7x8eHkKSHdqhqB3pu74jl2LZ5i3dJnyglJxglKVoZq/OAB2Zn4yR9O4Hx8LGsrKKJHMtC/xkJ4eeevE+f9YH6uYnZx5LHy4ZNo7NjUryr4Cl+C+wI0ql0vn5+bt37z5+/FgulyeTSTgcLhQKr169evPmzfPnzw8ODqDEBWwW+qhUhf0sPufmhKtiM33Hgr76+fn5hw8fEOujpX2xWMRiMXbTynyPFfNljE09VeAvskYscXZFpXfjCaG6tIys2sslLrcVGTTqCKR8J8ce4sxl3XJZkryNN5BfJTXC9d3EEY3jyXM+8XA47HQ6t7e3Hz58+PDhA/S8vV4vakWvXr16/fr1s2fP4vG4x+OBDDHAG9u2oQyCutGyVkY9WHj41mHzccrUL8sxMEy3Wq2ip2E4HBqG0Wq13r9/PxwOa7Xa0dFRLpfD9EkGioxLHVvsPguXkf4iE1Q62/Xr4Hea6c3fRTOHFF8jF4zC+Nwa8L/4CPQRiRUhMAPET9RE0gA2Jtkou4B078uI8txudLl77h1Iv8vl8s3NzcXFxdXVVaPRWCwWyWQSQxEhKIx2DYSsGFIAkMy2bcMwoMBPYR7GLG6J4vOMakd+BiKTbrdbq9Vs24bwLiyhWCzigT1//vzZs2eHh4cYhk71W6ZYCkSmhF7SF8nlIsOq1XxOJZz7LKXTMYCU5gcQePrnQc8GUg5m1MhgHh8BjwcfgeITvgRTYkjlkY5UqaR/Nlr7bJlEhtmKb5cabXLPxYUPh0N0h11fX3/8+BEjZWzbDofD+/v7p6enz58/x26bTCbBHMQmBXlyahZDvR9UcvyQ8jSNxzGQ1Hyck3Qd3RQWDSLDZDL5/fffP3/+HA7w4uKi0WhgPibEszE+FtU8bPx8ACsgaR20YKlXztZe1sdt3HEMoM5HwWKCCUndUZgKMAamuPBpQA6lT8PGj7krctnN53MMEqUjxQF+ucK33B6rUOZzOIY88kfRmYEBbLe3txhlcXNz02q15vN5Op2G9Nbz588PDw9TqRTk/TExiprCcPXj8bjZbPr9/mw2yxGr2xAevgnGDGnBUt9BV3kgPwNSn3t7e1BDCwQCUJstlUqY31CtViH8jFlcSBR1VtSKpJQ1fQlmwLHgTJTIagXtczVHh4kQBr6PRiPbtmGE8BWYSINgUg4AlAUJfidODLwt/ctxcGYGYtTpdIr30551esA68K9utwr3YEUOCfoLhpZfX19fXFzc3NzU6/XRaARZ9JOTk+fPn5+enu7v70NMFeeJ6IADujGxo9vt1uv1YDDIYTXLKpCuEa4aD6a3Y2JFBoPBdDrt9XqR9Q0GAzTXJpNJCGYPBoOrq6tut9v88zg4OEgmk5FIRE4pgoHpY2J1NJJnIp0S37O+ru4ynXlmcTQSkhCQ78EIydiCN2bwRjqldC/EYOgB8E+8Tp4DQlb8In6Cdq7AsOso+evQrozn5aQAGg9FDKDgWiqVbm5ubm9vq9UqCoDZbLZQKCD9Ozw8zGQy2E8RrpMgAR/o8XgwDwf0+mQyqah9M/Z+VF1Oj6hOyGFDyyha+C+My0U0hQUH35jNZvf39z98+HBzc9NoNNBzhAQSk/HQ4R4Oh6U4vPRjugeWWKJk4azPGltW3WZdgVaHKJRLCqK9TN44Jo3pIlNHxQipjMi/eP/zCAaDMDxMtmHOOZlMwHZAk6QSv61oR1BMcRlLQfpJ2D/SNsicVqvVm5ubm5ubcrkMSZtoNJrL5Y6Ojk5PTw8PD6F3Sma2nIFDSo1t27Va7erqCjlkJpPhWFXOXVXO5zGYovmoUBlph8sKhpQwIDgZCoXY2AaBiaurq2q1irG7EEqDpj31eSXB11G5SEnfpfSYUhjceE9FI1yv18NoazIwZbKHFYZEEQfqJfIu6bm00hVF1iWsC3Km+GZ4RZbjhsMhfgteUZriNlMGJBGP8TOmXECcDuNHy+Vys9kcjUYgBubzeSQUEJgEE4OhNedG8Vqm02mj0fjw4cP79+8huwiqvYRGpX+Wr3zZZnzzcapO6GpZjsxsiTqgoQZzUbLZ7M3NTalUqlQqmFYJMcJGo5HP58E1QxmXS0SJoOQuq/OVV8s0rN5i5TD6fr8PegdYl/B+ZNvB5BC54ZCh3QowWalh8uOY6AYsBB4SKsayqkFMCOU15sOSwbPsYnXNG6XyJuv12IMwTxvBC+5DIpEACQb5PJWUeRqOoe9sNms0GpeXl6jm9/v9dDqdTqcpNrWs+UtnortGuFSpYZlsLvZU/K/P50ulUpFIJJlM5nI51JcAr3U6HRCams1mu90uFArQ5w0Gg1IaSCGXflYZcTMUCiseAAwn+0HlHjUuxKjQyFBK8wgEqMCrFOsX2sECI24U7xUiXpg9OpUh5QT4lDdZ71JfIVu8+nXlTsLVo0O6Xq8PBgOIRJ2dnUEuEUNIYX7kHjJikrkDGG3n5+e//PLL+/fvm81mOBzG2AzQmwxX3mIzkEZ/2DJ6VKpPXKnIo4LBIBSjoYB2c3NTq9X6/X6pVMIjr9fr7XYbSDfIbvCr+LixpBdRr1s6Yvp6IUTuLzA/CCJOp1PsAlTKgBeCJUgMkxV5/mVZt77CQZPd6EgmZ+IALoqwE/1H4J1gOiK+B7oVyzZHR2kM5ZL54OSWEQgEIFGXSCS63a5lWel0+vT09OXLl5A5B4om41jZrIzvQVGx1Wp9+PDh559//ve//12tVkOh0MHBASoZaCx2bNd4DBXCR22Ey+6LY9JP3IJ5AmjWgUAAXjGdTgNzQ3Rq23a/38dkJc4YYnimTD5a9tOfJYg6/hdojahAAAJB9oWUhmIZJJr5xAHXsXq85gp1lol2wDiHw6Ek02DSC3YBaIdDUoC+d+PgTUJfQLkTiUShUBgOh+FwGIKlx8fHGCfK8aM6KZfRCouKNzc3//73v3/99ddKpWKa5sHBwcuXL589e5ZOp+WQrM06PF15i82J4FSqDYVC0WgU03ZjsVixWAQYMB6P2+12uVyGM4xEIrFYDJ2B7FrYsitSKboA+RgMBpiki/gTcB/kAxF/AlUHrEd0hDjnZoqdhJ3gdWU5BL4REXLgzwMfGY1Gg8EAbwiFQoqC+GZTLqRDC4VC6XR6Op1aljWbzaLRaDabhU4Ue3kVjR+JaWF24qdPnzA6qtFoBAKBQqHw+vXrFy9eHBwcUG3EeNw63F/PLApF0YgKMVAijEajHCGIhmuUhhuNRqPR6PV60DWMRCIATreRkVco3ct8YCQSwXKHBcI4DcPw+/04W6hmICnaEjyQIi4UoeJlsuYh8WcEewSHFMWqdSKX1eErYw3sC/TGkteqtL/ALaPyVCqVLi4ufv/9919//fX8/LzT6UQikWfPnv3www9v3ryR7vTxz3Iyn7TVOfaJShYLnh8cDuRhEolEKpWCUhMwcVQUQ6FQoVBgvKe3n202f1v6QFggsiwAs/BIhGdgHuFwOBKJBINBGUoxKdqMfyxTIJiTjHJRMETXAiJAZKoYdwNvCT40OzZ3RVjnTEXDMFA5xMVyh+L5IzweDAbQXwavDdn+eDxOJpNnZ2evX79+9eoVOFIod7ky+PdugbqYmj7+mu+HD0RFkaXCq6sr27bxv2DecKbsTs6QjGTbtpFioaoJYqdt27Ztg3aMnYL0NL0JaEsggegiqy/Ee4LBIDYIGaBSHgK1RDJO2aZwp4Lhsm5aUoKgZ4eAXDaOwVHbto16b6PRqFQqxWKxVCo1Gg0ktAcHBycnJy9fvjw7O0MUyoqiK4P/oCMHFf1cEmL+/8j7z5l7CPOo1tzpdDKZDIZ74vktI4LetamH4ZNt28D9icTQAqHfDgfIJFBvSHcU3t54VDgRLJDCJeSDUxoOh3t7eyhd4opgn5KIs/Ep6TeW/CdMJgWFDSk9KhAgITYaDfzZarX6/f5isUgkEuirOD09PT4+BqubTdhPZUC3+VXOAFU6lRRaDCrCtm0PBgOwT5PJJLMIqdy+AR1UcjhZD0SYx3nXsECIt5OcDQvUJSEk63LL9URXBv8MD8zoNBwOE4/B3gFNa4C0SBpHoxFNV4Kla47+XLZv4s6gcNrtdiuVCvYsPL7JZGLbdqfT6fV6AIqgZgILPDw8xLjIeDyO/FmKYhruLIp7PVbPgtZLiFIRFMIHBwcHIFICl4MbhGtiI+LG9RWWBGGBpmnCsaAUgcUEKAiWqZjfsl6nLfcpCTAqo3llfNjv93GesBDWMEF2BXaCyoryODaAi3C3MTsA9gZyBZilLG8iTDVNE6hVNpvF5BnO20FRkZWqpzKS6QkboewzWobLyU1a8SRAa0CJQpQIbtRmQ971RAhLZzQawavAdUAZHtUtLGW8iAhKF7bR4dBtAFJlRcrmd/46i4GoIo7HY/xoKBTCSQ6HQwSrsoqjR8ufVZpTRDpA35H4E4x8MBjADtnEDKA7FouBlcbcftmlueGo8WADru9EguM8E7gmUqh2NccHPpC8M6A+6EDFiyxFsCNkhf7ffYTrUh1cISQgc4ZfAnlA7iCQ/QTJk91DO2n/RXsHKxaWZXW7XZwAmEyhUAgFJIjcAUCGN5aSH0qy6nrC+00CZVOfTsmVhT5d4Y/zCaQq1PaMCqkxIVNBaOZjqibSKnDriIJK0Y2dj93VNecdK35KCz9egSdH5x6FJHBpYDWwG2O1etIKpTYpmI/UFFE64ghyazl3AC6R4JCULFFg5Mejp/Y1G+GaY8+wShTqvaOqzerZt+ucFWXCkEEh5vT5fGBj9vt9oP84GP5tPznsruHDsv4PmIR0cbA6mAHcFIJV+nMy4LeRNeETQVSCzkaCnDoqqzS7Oe4Chjsk9IF1u1eoWSq747JBaFsCITQnoAsorGHzZg8rHAjG6HE7f0gNzM/GabJNAT4Q8ScujVRvMktZXdjA9ihrIEc4sotSL6vIh6JLAT25Ab1P3gj14WdKA64yc1eZRqhI4q5JFl8nO4WLQIcELNDr9QJ5xyBLvKjMS1F0uBWp9m2SLiVE51LWXaIePpBoilInmDTgl4G9CZYP5ac2UBWSiZzeSL1C2pyAnOyyd1Tvd41wly5O2R2lZsmyyR6rV8aWa1oJgDm9mZ3ybNUbDAakfXGo7Wdra4r+/zKpiNUC+MsgGd2lyO2JJFKoKoIxgwo+jRAbDRoydGFvx+4qJfdWBNf0jyhzY1Y3vj3dmM58hBaolBP4JHRMHHaohCIrtkNHGYj1eRVcGfx+yr/jdQq3kCcNjwHZCOB7bCNerXst/fn6LcWKt5fsZ8dpcIqpy2H0+CDBGITZ1DUD3x00GmSMFCZ3HAfAsTyo5uG/VieTuqbwsuIHCbFP1BTNx+b6HMMkfVSYMrVnGStKaZBXVGg3w10cZW0pxISVCvAT7RoUpUUgKke4KYbhOCBRvwpdnVHBk8hZ1em1clzustxY0afBtcCK+LUAnEC7GY/H7NBfRhZVhkys3lPuaktbwmmuEf7HBALH6eqO4ghKF6+jrLXjwIMtH5Vj6waTEyxQ6uqyS51VNaIOyr7g6IrJwHKMNqXIGiI6GeJKWRo55JTT3h1176W0nCQ2oN8CuwmFavgith597opib7qOluEej8oTKmmDwpzU0wMdmDHWaLTdVQOOXKCyJY9yvTBCFAzhGEH+0vk9vEDHDFDX2NfHIXGAO4Nz9uxSoI2MEzJjHCEZaSSS/4WaASsToB8g2MaF4+eW5bosEa0Yne0aofHFK35E7eQIJMmiVgJI2euwgiLoiNZs9vh1mW2w9el5QIUBv5E9OOjTY48SmxV1JFAqiPK6KKbiGB1wKADSLexTVExDSZ2zpsFPWBHp6bsDzgRu3DAMJLcoV4CBgGmt/EU58kHm8MvYCO7xuMR/+fCkHv6yEoI+ddVYzvDebargqD1FrjbYMFi1jAnJhKR+tg4VgrtMm8E3I3zlzOfVc55pybAH/innSUl51RXlHIXYyf53dACz4ZDlRLK64e13iEW7RvgFepHo31ZIAMNVymkQDFZli4Ds6SRwtw1o5CjeLM+KAAzMBq8gUOSYBEPjLkuaG/wM53uB8uZogdytYOd8j9RTg1UbhoEOA54Dk1KqP8kqOb2lzuZDQAtvj9BUlvU5vkYflrhaMmuzwtUyp/oUTd18PF0RDO10FpL+TiW8kWPJpDvdVT/LspHUer2YxoaUDNcixyEocC58IGQOEdDiU6iAs/WWeL1STuDdUAaqEcyklqEEMPFfCC+huEH0RUroKxksKoSMchF/4upwsXD7ug4qTmMZdrormpTrCXfQdoDiL8vBspgmnx8Rdpku6ps3a0eSJrrxI3TsKlJG+RKBhLqJREQoXqToRrPfQh64CVLBHp+VfGV5jVzijGmViFG6QcMw4K+gbaMYIYUPZVTJXQPGDE/IygTZpESJlHtF9dT7KGt9HSHuYzHC8Xjc7Xb7/T6VyMCmV4bOy4QK3bfyFZnhsOGNoSl5wJsRHR2FfamuywgZ3oN6u1LXjO6Lp8EOd9YS6FEplY234WIJk2CHktxlfFCmgkrJB5aM30L6ik4rnDwxHlyF9LeyExo6ADBy8GDpHjmsRhkGSNm7+6MK73as4jdnhNKfDAaDSqXSbrcNw4hEIolEIhqNcrUpOvD0gbKbRmrj4Z9YcFhqqC9zcN+uNmOJvsAImZjBewAUlY3IerOVgj/Bp8kwAYEirh1GAgoL7R/GDAuU4vkyZ6bmDWh0+AluUixyUvJQciQYhmBP4SxuJpzMUe86RmYzO/yaYB7z8UiGjsdjzPTodDqBQCCVSiUSCfTCSrhcipEx1mLIR1Y0/oLRk1BzCYVCyWQSNeVlQ7xWD/F2TFBphOwMlpPiWbWXeIyMn7Gs6etYFJVZH4uNCD5Z+cD+IsNRvCKHLvIM8f1kgbLTiuE9TpWqpLJ4q8+QIBjDtJPUNsr134f5KTN5vg709RHNJ5xOp71er1wul0ql+XxuWVYsFmO3AY2QgyyJ4ytGiAMQJbSDsGFnMplQKBSLxYyNtCF0oozEQrCgiYsqvpHAiTL+iaOtcflknzA6lVwi6dMoFQX8k9eL85EJMC0ZjFZZCGHtgaEm5BjZTCirF7RGvBM6F/hmKkEhrcA/GZIQQtuyOq/PNnON8F40Y7hcBoNBv9+v1+syn5ElbMacND/JdcQBTwgfkk6nMaVgg8x+GajDKI4mR0/F5EqJzRTiKwNpwBvIsuDKlPYc+klEqv1+Hyk0lCakqDZDdImRwDcyBaWkJ96Jj6PBSlJAHaMA8u9gh4g/YXjww9hElMqkY8PHXbufjOVUxCcN1TwW7iiwgXA4nM1mF4tFr9fDNo9IUqL8WPGSM4mlyeXFtYh4yTAMzF1CALYrjVNZ4iNBRBohbEPSuJT5hxKhIT6J/j24IBTiZFjI0oJt29D/Q/jH2iBMURJBOXBKjqfGzeQ9BEUb6sOys0EybBgBkjUKO8fZMv4khV0yJRzpFne9/zx53bCfen5oPpJA1DAMv9+fyWRM08zn81hk7Xa72+1is2eYpMR1LItzwh7ntnK+CkHFbQADXeqbxQmJB7LgKWeYSfxWVsnlFE5UJuASudpkcogthtRQ/CjZ2DRaWdsgiEWJe/pnRnT0wxLFJfNBbluSCI4vZ02SIShgUgWb1cv365N+CepKMgDpRwpSrZPdV7RrP57R2Y/FE0KDMJPJpNNpLJp+vw/9ScjUo9aMvZkaeHLYAxcExYgwBxej2FOpVDgc3kxKdHXroyxR0mDgbaTuA3NImBDhIkKRdImI9/ARzrKmJ6TNy/GmCtWb7o5YDmweL8KK+BFFcspRP8Jh3QgjRMrNj8vulhWTjO+090H6rdPpoHcRqoe8S8p0Z2WM8foB7beeE0KNF1goxc/7/T7GFRFz5z4NDTxJ75DUUyz0Xq9HvfRoNIqCx4o+2nVyEmWqtqR6yqSLqanSl4ATw+6AafXM6LC784rQhAH/Jtttub6BEpPHR+hSGWnIAb2y/MC4QIG1JAJEiFVhyfMEUKMH0oNnwS1STuORemob4Ch46LPZrNVq3d7ettttZPgHBwfhcBjvkaM7FIkax+kgcmSQ5EV8qcYO84s38hJF5F3A+oDMK4gdOCSsh6oxzBXSSWyWxbqEYnS324W4y97eXiwWY760Ky0p+iXpk5kjKfN0yY+B7Fqr1QLhm0r40nikxJjcfXD5jh1Dss0PV0oSOa2UJ4YQFEgMfoL9K4o3U2YDExJD1R7gMy5ZUSogIYHF+jUDUUfcrtfrVSqVarUKlpxpmpFIhDEUZ9T4/zzIuHLsgFMax7Zp9f56ShTc+JWRyFigoD4CquEexiQQSRTaVeXcr0gkYlkWZk6g3r2C47+92JQMBZX+I324hVzx7H4AtYAuUbogma1JHqnctuQIQRoV8Qy+QmIgVqoMI9mCSPSLnfXMGFmhxU2G3JPSeqakW441vQ2iQbIgEJqySokYFRsHdha0O0pyn4Sp5agC2U3+TfcTKtG/opwFyiIyJTwD0J3hHieTicfj6fV68CTIxDCNEMEttkmJy9+1OLG6rEJ3wT46Rq26ohFODztLJBLBycu6HLvXJeNU9ulJM1ZOgBgG57nL4UT8LGFYpIuQD5VDFDGtjSElqOR0aLQ0lkBl3CjBWG4c2/dSIAdOJpM4DUwNwa9gchuGCsMayXmURWMAvx5x8DwBiaHguYF849cm9KQwreTGzzo4sDjZDUBtTE7Pk6M2JZNm+91ODrdQmu6UqQ96PzFWA3p8I5GIYRjQJqVIERmn2Gu4hqS6nHSeDDLphWRrBUyanQ1IF+El4NnIuZEtkTRCSY6nUADpNTxtMgS4F8hAXfaObHPbPR6PZVkHBwfRaBQxJ3ZY3CXTNAF0dbtdxKVytDCSHcb50ibZio2YCzdnGy3jr8EIl2mfSMwdRgjuy3A4REWRbens68OSonY6lXa33yMUJops3pFRmSIuSHoKHDXGqSMEJZwA70EsHpEhSWHs1pcVP0c6AZM6UmdN04zFYuFwGAPD6QMxG5TBJ+6e4/xj6fBlgC1zSLxBeuBtOJ9yF/N4PCj2plIphd2KU6rX6/V6HcQM0mu5H5HQTyPEGBm0DUAPNhKJJJNJJfv95oxw2WAJxQURPASgGo1GKYCJXRxtcr1eD4EcpmTHYrFoNCpnCW2pyCg7HiQMKIUGJWuEV4e8FDE2TpWoBqUx0AxBPwYvBORJUotkDzTbHWSlhE4V23w0Gg0Gg4ZhsIuCLRcSGJQKNBLpUdJaqRnHCh5OVZFH2IknhAPXW405Rgp5B4IgAKdEpJWSI054sVh0Op1ms2nbNmrU2BwfHiM1H+egT711SM/y8QAwpge3td/vYyceDAYoACwWi3A4TCFQ5Amb0ab0BmLJUCNrRzZS6fwvsjSJiALoN/7Uz5ffz5on9nts5IrOGj0VU0F5bpzKFolEIpEIECy0UBDlUioKXnHgyxG8EZhxFMKT94HueieFOF6m3Bp04S/cTA75iEQiMjCWOztoWGCDVCoVjLy3LMs0zVQqpXCqHsYgzcdsgUqAKlcnm1/5ZqLquh4ZA6Td1mfZ1U6JB6xpuYJ1iWtlHA08GBM8ZeIiOOh8M82SOZsu7ihZAYCOEbqHQiHoMoHvJtlFSpsYtglSUlhO1OM00mXZNEiCjuzkuA9EWhJ0cZ640nA4HI1GE4mEFBnhAfym1Wq1Wq16vX57ewt+cjabjcfj2JW+6S4KXf9cVwGWavNU9SMMgKIFgrpYLEaEHdNwV6jT3jVFkfwVpRAs5cmkTA7/LjuV2DMhs1mmiGzUkggnNxQJlip5miSOIRpHCgofCPKD0uJM9IK4hRRolPMbZWyC28tL43AYRqQ6c2VjgpgEpeQWhjuG1BonwLHksokZ7AjEn/V6vdlsNhqNSqUCXB0FMFIvvnUZfIkWKhEgBVQQUQAQw72jMXDGHZUaGP6xAWonU40ctVL1/n2Zm0m3zIZ6BpZ8UUrQcxoEazNc3JKSKmkf0v/DrSGZBI8PIBZWqmw1xs9R342hu67bq5DXoD6qlygkcruT0auKohdPXslUOXMbrLpOp9NoNBqNRr1eBxW52+0iVQHNgI04CuL9jSpwM7qQD4xjxiidImmihC5YFMJiIhAPw5MDXHcoZELVXbYXwoSUHyJbDQASzlw6Kzl2j9UCqWQhSdsyF5IlHH6DbHFkPGYYBnwgZ4NzdjdjBzgQWV5T7puud2b+eUiMSg4kXT336q6gnRwsxYZSvIHPejgcNhoNNHm12+1yuVypVBqNRqfTGQwGDDQwmSedTqO+n0gkgJd+EU6p+cWjUK4wrDy6LMScoI8CSZe4BVZnMBik1SEHkC2FAb/f8+d+uUGerUt362kYF58yLUPR9pxMJnDd1GKhxXLoNJcajVMWx7HQZYuQLD8qXBlpNvhppEPY+BWDl+PgZT/hOk6MhB5lioFMv5UWim3gGVlBpao3Tm8wGCDZGwwGOIF+v99sNsvlMvBPYlSWZSWTScy7B1YM/Dkej6P2+I2GoyjXIFfBggCBGyUHgJykBSJ4IOmZI5RlpU6ZAs14lYHHBoMHP+vD9eBQ0eSlqIQEdXSimaIlxQ4mmpzkH0v4it+DPI1uWVLAmSDBdIkoYmipHJVxpxBGgWp3GNRxpwakCTwJ5wz3jlpLtVr98OHD1dVVu91mqA8/v1gsgEuhoBWPxxOJRCqVotVhW/T5fNFolBzUr98IpcQLWuk7nU6lUul0OlhthF4Q76HGhe4V1N9JR0Juw26DxWLh8Xo9f8YtaBoiJUKSMDcrUTh2iCv6MQorQPlfujtW4VgklA17Cv1a5o3MDJE5K4qP7Pfj1iMBEgQXvV4Po9qy2SzsEKVwJdxVci39IVKEnyevcA+VcPROUmhKcW8wGNTr9VarNZ1OYU7T6RSvdDqdWq12fX1drVbRNIMoKRqN5nK5ZDKZyWQgWQSIjqsIS4JRCZbTTvRRn54nnEwm3W63WCxeX1+DmMvgExYYiUSi0ahlWQD6YIRY7ljE7FHyeDzQzURFqIcJ1aYZj8dTqdRdk5PPzhh17NBRcFSmTzht7jKyK1dG0SQGIYsD+5xFeal8gY9IHhkJH1QWBTTPuxQMBsHVkkmpBD8JiSmyhRIHdlymSmuCoye8K29bbnzT6bTb7V5eXtbrdVCmxuNxtVpttVrwh3B6SHfh8VKpVCqVSqfTmUwmkUjEYjH2PUp0R6LxO5GKfjJGqESMg8Gg0Wjc3NyUy2X4LuxnXJeUuGREKu8mQim8LRAImF7vfLHASBTP3l42m3316lU2m2WwseYc32V9N1xJLAnq6sOy/wiBH9UQGR/K7BGXQ9Af9fR2uw2MgSr3Ej7F0pQLiD27DMIZ5INMi86SRCIxGAzm8zmYJYjcQOVRkiJJ4tUZFNLts0a6ehjWnWYny8QSRO1KpfLu3bvBYAAqX6/XQ6IbjUZTfx6JRCIej8fjcXSocjoyB/Lo/U1fsJnwsXhCRvAc3hAKhSRsSE6jQpfBB9lF/v8KzYGAV6jORCKR2Wx2dHQk2/B25QkVmqjjcE/aBip+HBEhNXKwMoBOYQ9Ctw5wKVlYl9Rk2A9TIHwzYi3DMAAFIfIEXzkajSL3Q8M0aABgGgEklHMO5RxFnbSks2TXyQM3rs2yKD8ajRqNRrPZBBYAGDwej6fT6Xw+n8vlgLiApagoG8gy0qOaV2M+kgI9elXS6TRiBuzKrGhT3Zm2yhIFC9xyAIukU0LnT07be0geLI2QvkKKFMngczgcotO33W5jg2d1kSgOoWNJIqcGqWzV9Xq9g8Gg3W6jYiYJzQrtwbZtwB5YslKujq/IuEOfLrzslu6w8E1CTyAQQCNFMpnc39/P5XLZbDaVSsViMaAvRHr13tFHO8fiUXhC0zQty8rn85ZlBYPBeDweDoepy8BiILuWqDNNP0BXQNCCvQjoLnOcbn+vZU+FxSKNkI3zzBIhAoCacrPZBM4O14Q3o50CG78UBaWJAoVnEQwscOSEEAXFP1FbZ4uGpAHIbkM28hKsllM9Hp5Wwup/JBLJ5/Ner/fo6Ojk5KRQKORyOZT4UNaSHSFS9/Exi7KZX9wNQukwk8kEg0FkKXCGlHmnBCDbXpUXCdnLll9ggChPp1IpxLf3unp0yWriHFJBmC6F7LbBYADJ42azCUaLrHky0UVFkfUYWdkHeINKoMfjQU8wb6Dxn2xPTp5QqjjyDYCmUQEiNkvJDJ1meN8TlOCrodl1dHSUSCTOzs4ODw9RZlBKNRyJt5prsUzG8hvtrA8Gg8CvqF8kkW5d/0tZ5cqaQGzW7Xbb7Xaz2ez3++CIPHyf2LKR1AzhkI9Vq9Xb29tKpYLQEXeAk3cVCovklMlJFVIHUeH6cMNiZsVqDevdynkyspBT1tB7Lu+5Xiq818Pn8wHtzOVyx8fHWDCyqcWxqdpwdUfXWaaUrFVQDUZudw1uQYwAStbr9RaLhWVZmELxwBIBcnEry50KYiiQGn+qhhEBVrrCiYJIxRT6f/QlIhtk4ZTujg27COPJEZXbnKxkwvAACDEtBzVMqaTJvkrjPru9o9HowcFBLBbzeDwAP6lPpcB1X1At5mlrzEjVHdmx7tgOr2/2Soc7jkAgQGoSI7r7jj1kj4X8OX1w33A4rNVql5eX7XYbp4qAmQgEhZjgAMlrl40mpHpjgjzqOmCBoDihjGdkyQTmKguP1AKW4iswb+beip6NojCwwjFu0DyhaO+jRMy5BnIWiMS69MjINcJN1i7/VIIK5UESplMGa0sFeKBkbIp9eE+4zAhRJACreDqdsvEfuAKMUIo4ygwQCRs8J2BPtjUSzoHZAMGSMwKoUIZdibQBdgBKI4TbRGgKnwwvqkhXPEzzgSLHKkU35Hqg4IXrCbftolDUwXSxFsWFEvZQcBHGZg/5VGR/nV5bw3tGoxEaalAJYLuj7KNlRxxrFRBTRYnPNE2oCqAZAvmblD8MhUJ4UXbKSVUbhAaKbJQUUOWMR3006mcBmHsyS8nOVdaGrEJ9EeLL19NPKOOKFQxPHXpWBqcoSiQPOWxAqQgrfBoscZTjMTVRIiVyKCoH1lOUCUQ21NbRp4tdhm2WUiCQSnMoYMCbSclwziGUHYBSfJE8FX0A1mru3j1VKQzRp8IX5YJxDJRcI7xbTigR8M9upcr2vKxWvoJCdX91F0eJMeIfKKKgo0JO1KCSConRsDEEls1mEyVEFA9oP0p6BjtBnwGkU1C9YFFEGXnPwr3cMtAuxIST8Tzp5vLm6xzAFa5ym/uv6CxLEh8JCY9H0vcJy1usZlpw29a1ZJTp9rKtRiF53DdRRi4UZY1SkKrf78shuzIflt0YYIeiUw50Lbg7lgqUBlzGmeCIGn9OlYEz9Hq9oK0BMaI0qELXhrkynpfcVL1H5CFjP71JTYY8CvKsT6RzjXDd5FAajGND0LK4X5klqvzXQ6JkSqFFqlGgSZLNk4qOPd6AfyKYBEe50WhUq1VYIPWziZeykoEaDMzPsqxoNEo+jWma/X4fiDGmU6ECwR5LngB3QLwC96JkYormv2PT1r1WXGUfiUIJVpaQG45uSzdxjF6WzTZYpl/6wGQIZcqPIsgLlWiyQ5VZLgT3UHLY29sbDoedTgf6KMPhEGQGOdBTTi+GOaHXDjrwKO4lk0mfzwffi28AQgM7pDiy0p6r+zdHw/tS4RLhA+U8Ja7+VLAZ85FI3ysIvqLeo8d1qzc8WX12VKZ4mIhUMULkZr1er9fr2bbNmJNaMpwWiCIeKN2QiOa4G4oJSFVCObyF+gOyToP7ie9BgQRgD0Ad4895RhJ1VHJ16YV0Hce7GufGOJncI3Rj23junesJVYRmxTZGmV2lPf9OucSDVQgVrIIKF2CicPg7OyQRUiJtY7WdygucF49GeDY3U7dCTu1WtOuheQHGDDUCcfeAmiqgy+Mvdq9AXJ7c9OzHKP67wmZkdWgdC3z4mebSM8hRYewkxKKnQI4UzsHfoV4FtwaEU5oKjBCqMOCdQYUAs2Wk6inzOtwuxW2yQI8BGAyAHZXON7u3X8QYnuIU+0c3Gm17E/1Si0BCR1JbXo6qBxzK2iAiT7pByu/i28LhMLhsoVCIo91gt+TTwLXCnNiSS7RGZqf4fjmxkOo1nHtB6rxeg3WMLHSOmKPUlfIXncG3W8ER46kdpuEe9y9mpQgTUzYXrDqCk/rkekShgFj4Kep9wJBocopMqESY6UXJeGafNPuhYZM7XMRP0R5cI/waDkVcTMqxUF0XdsWJ39KfSCdD90gHpWjyUn8VOaQyj1aaAZW8OTyU81LYns/mej0zdA/XCJ+YESrQrjQDQ8xsgAOU0+cVNFVO2JOyUUqwR+lHKQ6vB5BIIDk/EFVKanXDCB1HL7mHa4RPKfhcNk2NkAkUA3TNbMdBnxTsAOWFH4HVSZtEdKpoLunBMPQOYXgoNlAEBIxwtgs/uZY81wjdY6k/pBFSJY3tQkRNlUKc0i2udOspjDZlnLjsspMkT4rGU94CRi4nmY1GI8pn4Nvc5+ga4dNLBVdAfzQDZWrKMlRdzrSQ4AqDWF2JjAasCATDFLkjsHdeyrfKaXOSi+OaomuEX6GtOjLOVxi29J+Srq3MolBUd5X0UikSkIdNxW7pdXc+TdU9XCN80JxQMQBFIsDRCHUZK+nNZOVNTrRm07AsRUiunBxXqAzllSMr4A+pQv1gqk3u4RrhQ3NiDSc1+GX9yuSyUOhFiTxlv4jhVKSWEtqGU9GSAA8qJXo7gnu4RvhVOUZHruMy3UvSWSQ6yga/z44N1MsYjm6N5XsoRKFiwelo7hN0jfDrNEu9F3aZOCIDS6nRpESnisiSAqjqPHK9JYXZICYFgNrG2cbuI3ON8CvhzazPJ1bMRraxy8KDUrGQaApNXREgdHS5kmVKIRmKC7tP0DXCp2p4euAHhspn+26kqoBk2KC8Lv9LMTk5a41zRSlRI4e0KcQAqY/EiVGyCePxj3BwjfCbhlvW+S9dlu+uJk2SN8p6eqOz4uXgABUT0jWRlX48fqciUedipK4RProuR6WwrnfQK6PbdVW4zyp36NKplMoGQCpjSOM/ByTyDfok3dUzOnUdV13i9a5Y1MPr+rhG6B7GTlrFaYFs+ZM8GKlyz2n15MrQYGSbxZ2k0Nafp+serhE+rn6l1c2EdA7rjImWnGw5O14aoaNRKUzxncvyrih1LPOobjTrGuHTDoClVreihrzCs7lUT9cI3WNnRqjPApDelTRRXWNODpCR0OgjESl0D9cInxgapIjnK5iH1LDRpxc9BgNwjdA1QuPpVkGWZX1yGtwyCpvbguQaoXvs2IE4gpbS/JQa4Dr80ofJab+IAvpTPFyK4NeA0+qFwS9oge7hesKvjZ2jZ4Zkky6LWh/YGBxVRleMJXNt1TXCp9eRKP/UKaDKJDZFfdT4Ehof7uEa4VfFUJVG6DhNxbE47vYiuTmhezwQ021ZT73LVnE9oXvcC8Khy9Xo+dgX9IHrdz+5UatrhF+DQbqHa4RuDX1zE1pzJpFeIfxSQaY+FlsXiXOsZLrLxjXCe+/o/bK9ArJT6YHPBL+FMolHHK75ucDMg1odJV4eLGhcpmuo653e66hdpYmZWjgKfdxdP64n3Jls4bLQS0qbrWMPO7RDdvTKH5W6+rKVcZtxnMusWqpIUY9YFi31Dg83v3WN8N6d5ANv/1+Wva1sTHL6jWtsrhHeIyypZF8SkZerX4qmPWRc6qi3f083gX9y3K++F7i1StcI79cNMhVUNJco2iujxPur3UlcRMaoD8BN447DgJy7j67A77pHF5i5R10ZvVCujBzUoUup0baTFgo9H3uYhiaOzWCXIySqpC6O41gO93CNcPcwiRSekBjJvS4+ZVrTwzcxcXoUfxQGSQ04R+6re7jh6Laldr7IwA95EYyBYvWspEmBJkW6d0tOjGwmlNJsd1Xg30zsmBeOeBvXDi1wzo1SpPjdiNT1hPfigpgLSXtQPOHj0WLceWIsKzRKOOqanGuE985TkZ6Q3kDOY1kB2e8kdHwA83Y8Tzp5JoScWwpPKMNR93DD0ftqEeDkaq5ICUvKiPTBRmI8JPLBsW3S5OgJfT4fX3FXjusJ70vICCvPNE3OLZOwpxwSeK/pEMc5PfCkazg9OSEDU2twH+TADPdwjfAetZXI1ZK5kIzT5JyjFZNYdjIPmKML74k3J4mycnopM0BeOIFiiUW5bFLXCHcJQijj4/V6IC3ws2OYdugGaQAyI70nMq2sEEoFVGmEksztam24Rrj7vgEFsZBwqJyhu8zjbWkkypnIc3swVJa+l9xRvqiLTe38DrhG6I6/NvQ6IXMh+Mb5fD6ZTAgV7ipEdNwLVpyhPr9+V4XT2WyGC0TkKSMFWbFcvX24h2uEd+tm0lcVi2PT6XQymcznc6/X6/P5TNNcLBY0QjlFdAMHtdCOZWLbCnltMyPUf0U5eXz5ZDKxbXs6nZqmiRn30+mUPb4KLUG2XLpUUtcId1kHl2udOKFpmqZpYlGOx2M9aNxtseQ+phGu1ndj2DmZTDC01OfzYdPh1Htph8ou4HpCw60Tbkxbc4Q3ZecE6WmMUQHiK7M7t/EDSjDM8E/+RWGx3PW3HJtxdT4QrwuTgxX+mtJeqOvQuG7Q9YS7pM6Ypom9n5khzZIw6W5X3jIO6rI+492ueITfJMrg8gnJ4BWUTzdTQ3Q9oXvczRhkEjibzabTKQEbmB+nz9M97pw3w8n1xp9V8m3k4QynurwCyYzHYxDWEYviYnHtPp8PdBn9S1wOt+sJ70UBEavQ5/OBL8IeAjoHRqS7LRgqLJllI+O3SUTlB2WZHrkuTA5Ojz5/b2+Pd2OFcrFrh64R7pK6iXDU7/cjHAVWgRdRqJhOp4AN74OBDVMENjsejyd/HluWJRytl9kdfmI2m/EyGaB6PB7EBStan93DDUd3WbpATujz+eDxsPr9fj8zJbw+Ho+BXsgJu4oT29II8euGYcBC4JDXsXb9p6UFEnnCJoLoGj8BXBRhJ7097gap2/J6XSqpa4T3nhZiObK1B0ka/ok1imKaY5q0MTDDbNA0zVAohJSMEqBSDfFOX644QDlhBpeDGj03GjhGlmekvICUnHFBGtcI76uAIRF5pcWOMepkMoGHvI+81OfzRaPRYDBIz6z8kJRgcpQV/awxkKTO6JqQDFw9ihMwQlqsHGm6Qs3VPVwj3I3qJmFJGCGWI4BExIez2QxxGkxi44UoG2rH4zG+3zAMv9/PushoNMKvwCQ2G7mhUGToBhGLer1eZMKj0QicBDphyXd3jEJdT+ga4c7sUC4mBKXwEiRz4Z80RXoJCfrfaSGyS2M6nY5GI9u2R6PRZDJBKLi3twdPZZrmeDwOhUJ+v5+24RiUOiIoSuGR2d1kMhmNRhIXxcXC2PBbX2QwhmuE37TwNvM6r9cbCARmfx7ALWAYBDPgOraMx2CE4/F4+OchfSyBmW3q9dwdJHrErYSXJksXgIhRmHEt0DXCB8JFpcgv3CCMcDgcYmmyikiMlGmhbHq6qykq3DR4OXohCn6y358ncyfHK7u08IsMffFzcIMAhPFKIBDAOcj6jWQO8GJ5hu5yco1w86qAlBjF67BDv98PRzSZTIBb+P1++MbRaIS1K1GTDeyQlka4VWGNB4NBYJXsq9oy74Wx2baN/SUQCAQCAUAycIy4cAJCsu9kWT3GtUDXCLc1QrnBS/YMsj5EbjBLn8+HEHE4HGKxKsOb7gqcwLrgVAOBgFKFk3xuVhE2hn/w5Yx+gfeYphkIBAzDGA6HwITg8BVlJyUM1vuh3ZDVNULnNG+dXge5hhSgn108AE6A2vt8PsAno9FoNBpRHmpFe+Eys5F6pytOWOeyrb/iFaVGwq2oQ2BbMU2TySfJohLOceyj1zshHX/xGwROzW9nbtlnGZKc+7dCHlu6HTaVy38GAgFYIIFKOEAEb8PhEIZKbpduJOtU7e40gltnn91J1BA+cDqder3eYDDI7kG4QZJFYa5yh2LIsI7OxYqt8Ku3SfOrtL3VLC2ZiUmxeqIaK75BARUUIzRNMxgMAgshmQvxG+CZ4XAou5/0c1Biy7syTqUHW8GDcXRHSujI4opt2+Px2DCMYDAYCoU8Hg+oqoCFAoEASpRKnwS9H8JU6Sp1C5S9Jsvqil+xHZrf+GwzQ6s3fBY5kDU3Jb0BfwXOkIsYyKFhGLZt0xnu7e0RY1S8sTyx1eGx7ihkjurYdbHMF/HapRnDAofD4WKxCAQC4XAYuwmia4/HAwsEJvTZAFgflqb8RfeWDzmK3DVC415HJinrkm3gujjSOqNLlkV3XIUIQYnHGIYRCoVCoRBLfMuIY/IMFfOW9rbiJFefNiksCo9M12iT1UgQgEKhEJhxuKj5fB4MBsPhsGTJyQLjMuhFCUOUhFApUX4jTRjmUw8+Vw9OctyDqdULjyQnWsq/b6MKRcYMjsVi4ff7w+HwfD7v9/u2bSP6DYVCili1bD6QxiYFozZYkXJk4uph9GTejUYj4J9erxebiNfrHY/Ho9EIZhkMBoPBINFXPZHTY0tZZXVk53yb1QvzK4Belj0/xUqZekn9dmXSuhIIbaBay0QIFUL8EyhiIBBAzQ1hHpZvOByW5yCXr7RDJVldf6XK2YmO4ktytim1DIfD4WAwQOLn9/tDoZBpmgScGIiSEKeYk6MUlfE5lhzFi5WYVt+VXCN8vBDo+hIp5BwriP/2imD4IIqEWDRY1h6PB9BiMBgE9QR2SG/sqB3qOA7J2FQozRGJlSsefns0Gg0Gg8FgsLe3h9I8Ji7BNxqGgRcJ8K4AsT478p5vU8g9um6i6wmfTH3vs7ErGFi9Xg/1g3A4HIlEAJzQG3A13GncvGI5wAz39vZgcqPRCHXtYDC4WCz6/f54PO73+/gUMivWD2nJjpW0uzJsdNDSMaXEfgEfiKzP7/dj48BNw4vYR2CZyhjQZfqLy0JffgoAFXsvFZqB/H7XEz5erZd1qs90OOPxuN1udzqdxWJhWVY2m43H42CBbdAFu0Krm41L1GWBD4lEIsafdLDBYLBYLJBfSaXAZSPvN1iFjrQVRQ0R7pqdGehCDgaDfr9/sViAZoBSIS6BnVN31U3Unwv+Ag/MppBAIIBfZ9nWLVF8DWxP+rThcFiv129ubgaDQTwet2378PAwFotRhGKb4V5ydho7DKkBA5VuFNyw68M4KUgBlyjHHu6wEVYJs3lDUMCUbRnwgQgQAMbAAoHQ0DaWqbNKfy4xIZ0Tw+aM4XDY6/W63S7IcZFIJJVKxWIxBA47FI9zjdC4P23sZaigso5Ho1G73S6VSufn591u17Is7PoejycSiSBLpELExmitnGuPYj1bDbHIsKDn8/lgMJhOp7Zt42yx9NmYJzuAty9bO9bBp9PpYDBAPRAnyYDTMAyYB7qlsHeAvS27InUOnYztiYHp7hEBQq/Xs2273+93u91Wq4XQIBqNwiHH43HY/FesUmN+9XOUuFbgcJrNZrlcvrm5KRaL/X5/NBolEolMJoNNV1eC2XKgL/nW2MixptHrEAgE4H5t20Yyhv8Nh8MoypFrwq1ky1qOkqcRg8F9QCc+TgzRJhwjCWvwgTIVXN0VIUcaSmyW0ztGo1G/34cRwt8Cr7JtGy4RsUMymUSBxA1HH2lv+2q2pNKT2m63r66uLi4ubm9vu90uAAAq9kkoX8HK71oP0Bss8M22bfd6PWz2gP7BLB0Oh/1+H4sei2+xWHDlya1k46xV6diYzWYwPyx39ihFo1EwYFgnBK7LKFSvpC+rGyk0ALb8IvrFr8P+Qe6LRCLkoA6Hw0ajAQYSKUeuET6lKFQGoly1/X7/5ubm/fv35+fn9Xp9sVjE4/FsNptOp6PRKPZ4pQdvs9qU3AKYjlIkG9pkKBWi4TASicDdUUKCsA1iPzmTdOOBm7P/PGBjYNIZhoEdIRwO+/1+pM3wgSgJsip41x5ImSFLBAibUbfbBRkAGIzX643FYpFIJBKJdDod6Hz3er1Wq4UIRenGdI3wcUm8fFazCGDMxcXFhw8fisXiaDSKxWK5XO74+Pj4+DiXyyEhlOLZChjw2WW3eg4mFiJMzuPxwBXMZrNoNIolHolETNMkQtjpdAaDAQ1AKrhsjE7BwofDIbAQXCNSUP4EjYTmgXNYxumTdFO95qG0O6LUQR84Ho99Pl88HrcsC8aPnTGVSsFEUc7t9XoIJaLR6FeZGZpfx8gkx4oFY6d+v18ulz9+/Pjx48dKpTKdTmOx2MHBwdHRUaFQKBQKzDpYSEQiJHUKlzX+KXijlI7XPwg8Bjs64s/ZbIZcFEy3QCAAO0ELH3KnQCCA9cptgk5pdTQux5UyDQPgwaIlfx1+GD9NYhpI2wraKakFCgNbmRvFcjxjk+l02u/3O53OcDj0+/2xWCyZTEajUd7n+Xwej8eHw2G320W6CJ7AaDQC/9Y1widQvscK4yu2bZfL5d9///3333+/vb1Fop/L5QqFQj6fT6VS0WgUYRhW0ng8RpoUCATi8bhsEZB0tmU9b/S9uq+mW0BUSTvEcgRnAPBjMBhEvQ7JKsgr/CxclpT01tnqfB0JGFpypTYH4k/W4gBUAiZFiQI0Bm5DqKGTeavMXVtBmpEYLxLCdrtdq9VM04zH4/F4HBAUU3E5ahvAMjYgai5Kvrgj6Prk5Pe/EgK35JRwS0YBoFQqvX///tdff72+vp5Op8lkMpvN5nK5bDabSCSw02NNE0vo9/vNZhPCoalUiiteV7hY0QK/LJSFDaD/wPizCodBDugYwsqDndCJUXV3b29vNBqxd4H+1lEsFHgsjJm0ctgw/oLYG+cgm3dDoRAFhSWssg1bEHY4Go2azWalUsHNTyQSsouafwGZCUARTh4BszLoYhuhENcItz2wKcohlbq+g23bxWLx3bt3v/zyy+Xl5Wg0SqfTh4eH2WzWsqxIJAJXgBVPs/F6vaPRqFqtwjNMJpNEImFZFiMrQJc0J50Xtho64pt9Pl8kEgESCBtDgwV9HVwix+JC7wxXSpuUlEudsgPL4fw2ppcc64mR1xyySytFpqqz2xXhDEXmQ88J9aR0MBg0Go1qtYp9hIwcGTvA4bNctLo6yvlzkmvhGuFDHMgulPGx2LC9Xi9isHK5/P79+59//vnTp0+2badSqZOTk7OzM7DGKNtOOBRf5fF4bNu+vb2t1+vFYrHVap2enhYKhVgsxj2b809Yfrhr4oq/BAKBRCIhRURh4SCsIDRl3zr9ISW9sf6k8eOUqMzPBJIj3HCxRF8AwKBADzYMftFxxqAjoXx9/gCMsN/vNxqNWq0WDocHgwHRY4WJygcquanstOClyUatOxF9XSM0djI8HdmarO/RH87n80ajcX5+/ssvv3z48KHX68Xj8ePj4xcvXuTz+b29PWRZ7MSRz8+27UajgXKiaZrVarXf789ms8PDQwCbcjmus/XK0FRRQ6KGJ1YVvpOuiV358GPoP1TGHrIgLh2UTKuwWHmZgF4Ro0rVUCA0qFtKHarVPZx0wuvcB1YIwYyJRCKNRqPf7yPzlO/kjDeJUXG6DoJ55JNw13j0SkfYE3KJT9UIuaODdUmHhhJcs9n89OnTb7/9dn5+3ul0LMs6PT199erVyclJJBIBUKEP00M2CPMrFoulUgmuEggeqnkA6x2pbctW7Yp2JO7xSM/8fj+9IrjUiE5RJGDkzAnVOj6kN0+yNgDkE9dOKXt8J/6U89scPbli6qQ0ODYu6SfG96NKWa1WP378GIlEcrkcol+y5NBI1ev1Op0OMFLUM7BrBAKBZDKZz+cLhUI2m8VzkWMwXGDmC5Czlb7VWq2GKPTDhw+dTicSiZydnb19+/bFixfpdBr1MWZKAF2QI3W73cvLy//7v/97//59s9n0+/2ZTObg4CAej2OvRfcTA7y76mcqkZUC1XDaO2NIWAuAEwaQjMGopyhzIa5yxq50xZwPRR17mh8pcspwQknQUWQLZRV+hdih40BVkHLq9fq//vWvdrt9eHiYyWRArx0MBt1ut9PpgM7GKgX8Nh4cChv5fP709PTs7Oz4+DibzbKS6YajDyReKJcaHjyiFK/XOxwOLy4u/vnPf/7yyy/tdjscDp+cnPzlL3958+ZNLpdDIIq+OBghyoOoCF9cXPz0008///zz1dWVx+N58eLFmzdvnj17hkKWjEVly6kklClLdpmQmfQMRFm5jwSDQWi6IOaUsRmSKGa/CFbJ9VHmeEpxXka8+HKgL3JDcRz5tkK/g/EI82TH5ndpvSDfxGKx/f39dDrd6XTev39fKpVyuVwymQQeBsNDUz+nnSqxw3w+r1ar5XL59va2Wq3atu3z+fBwdaD4STjDJ1+iYNnN4/EMBoOLi4tffvnl119/vbm5CYfD+Xz+hx9++OGHHw4PD03T7Ha7FPCDK4BDs2375ubml19++ec///np06f5fH58fPzjjz/+9a9/PT4+BoLHmMcx7IFVb6aGSgSC6RyDZM4/QxjJSFIme8v61uG9eYv8fx6023X6MHVxOqXtXVH+XhGfY9dLJBJHR0fNZrPf73/69KlSqXQ6HajvsGuROpHhcBjJKnuIJ5NJr9drNBrNZrPVavV6PY/Hk06nwb9XUNynkhaaT0tFRvoWLiNs85PJ5OLi4n//939/+umnSqViGEYymXz27NmbN29OTk7C4bCMahjIIY2sVCrv3r37+eefP378OBwO8/n869ev37x5c3x8nEqloGyvTNvUUUFFl0mHEx1jVx30VzqhYD/hcJhth8wGPeLQQ3RKtigzfVe3BelSaIpvX5PUrjQBsvoXjUYLhQJqLaZpVioVolCGYQCejUQisVgskUigpdCyLOidopxTrVY/ffqEvP329haQWyaT2d/fB+9H2ddcI7yX4gTjJeyOCEdLpdL//d///f3vf//06ZNhGIeHh2/evHnz5s3R0VE4HKaKJgUzEYgOh8Narfbbb7/99NNPnz59Go1GuVzuzZs3b9++PT09jcVi+AkGbLImuaJbfJ2KxbIETE+lYGNbdhI4WpfukJWeKSXGk1RsxuHLrleKStKAA4FAOp0GFpVMJsvlMihsFFa0LAsWmEgkkskkKrqgztEIDw8P0+n0Tz/9VC6X0Z99dnaWSCSwq7J8pasHuUa4uT/UhaVBMcEtnkwm19fXP/300z/+8Q8U5QuFwtu3b//rv/7ru+++i8ViMlPiw/b7/aPRqFwuv3v37p///Ocff/xh2zYs8G9/+9uLFy9SqRT7ABUe9jIRa9m8owsr6Q1WK6RTpFzvNsOVlFyahQ1ZyZCMPyqySi1D5UJYFGFouqyvV6/ToDEqk8lEIpH9/f1GowGSIF4Ph8MIQQkIs7aJ77EsKxqNZjKZVCq1t7f3j3/8YzabtVqter1eKBTC4TBslcS6J+EMzSfKU8OmCNJjuVyGDzw/Px+Px7lc7vXr13/961/fvHmTyWQMwwAvjKO82J/WarX++OOPf/3rX//+9787nU4qlXr9+vXf/va3V69eZTIZyKXJEZzrJPq6n1HyEwljOiqsOTbjrVAuW1MKUVYUOXJD1yaVnlkZtKQ78HV6yhx9I2wMjSxwg2AIgc2jzwaX1wtDDYVC7Xa7XC5XKhU0B0vazdOCSc0nF4giIJxOp8jOq9XqxcXF+/fvLy4uer1eMpl88+bNf//3f7958yadTiNXpAVym18sFt1ut1gs/vHHHx8/fmy325ZlPXv27O3bt69evTo4OCDkDTskmWZZ8OnYWqX7RqmhttoCHacs6Wmk4soUpEcBCUlkU2qMyxJUSUaRUYDiZFboLzsKXkiKErXJ9S+RZUl5J4FIUaGr3W7zDUrv5U4iCNcIVzmc4XB4c3Pz22+/vXv3rlwuz2azWCz26tWrv/71r99//302m/V4PEj3SZXkzjoYDOAGP3782O/34/H42dnZ999/j1oifCDpUXAgy7RJFQRCMSc20bJQJoc6rZDx4xzSDUY14Xod9bBXfw+tWjIfUCpgkzslsD7LkiGMrLNPedOIG/EG4knJqJi2BPwG2QQIg2hEjkajyC8kEotb7XrC+/KH0O1FO/xwOGy1WjCkZ8+e/fjjj4hCwSBF5YB5AowKMPfFxcW7d+8qlUogEDg6Onr79u3Lly+z2SxkNmX5awVnUjcPpXiNXJSjc+lR13Ej6zQxf3bIIX9rmQVKkW+Z48ECUS7HWEWgJljuSl30s1Pv5RYgJ37L7UNSL6RXl7+FIAgPCAz4dDqdyWSSySSCF/JpXdqacR+du1KtPRAIZDKZ4+PjYrFYq9V8Pl86nX758uXr168PDg7QhSSlJbCk8OdgMKjX6x8/fiyVSsBRf/jhh9evX+fzeXYtyDFpCvawzAUtS7FI1GRxkgxpyUJ2nFOtBIHLIl5djk0iJTpzdZnlELzBXWo2m/V6vd1uz2azcDiMrq5AIODImHNMEZWNTJ88xzIvfpdkVLZQSDAc3o+1IvTa7+3tFQqFTCaDZ+cYtrhGuGNT5C4bCAQODg7+8pe/eDyeq6urYDBYKBRSqRRGPoBuQuIylMW63S76aMrlcqlUms/nuVzu5cuX33333eHhIbE1fWqs/lBXdNZI+4SNdTqdWq3W6/XQMRiLxVD+QjsVAqdlyMqKplWl1WiZ0q5S3lw9LxWxeqPRKBaL19fXaOmKRqP5fD6ZTG4wf1vXvddTYjb1o48ezYQg0ykXiIeLJizbttGanM/n0+k0w9EN5CpdI1yrpCaJINzXLct6/fq1ZVmZTMa27UQi4fV6iaNI87Ntu9VqlUql29vbYrHYbrdhgd99992rV6/y+bxlWbAECdwr3MjVMzf10h/Tkk6n8/HjR8gN+/1+9PUfHh6ivowSsz5ObBkPk9xXxdJkBxAZPGT56bUWvd8PCBYgq99//x3hummaqIajjE4JgmVwsVLCUW4gnx3vNvYI2FWr1RoOhyDNW5YVDoeViRcAluClh8MhImQUPBh4y0ZEF5i5RzkZPhLws4PBYLPZJK9CmbiE3KZSqVxdXV1fXzebTY/Hk81mX7x48fr168PDQ8uyoHEk99HVNYllTxegiCL0Nh6PO51OqVRqNBoej6fb7RqGEYvFUqmUYn6OPn+1mqNEDokoom9o2VgVx1kROG0iyYPBoN1u1+t1n8+XTCZBcmALNaNEPWfW7XOFe5elS5wDeIXQZU4kEpTY4C0CCtBoNKbTKVg11EpUvtmlrT2c2hr4u/F4nNQWuTKg8Vyr1cByarVaHo8nk8k8f/781atXR0dHyOmlqvTGz0/xn4RG2TcIhiRUt/HinTT8HMekkYoAxEKaItys/JXVaBCOYDCYSCT29/fr9To4RtAIhyIOoOOdDMmQdQiUKyzLQtGv3W43Go1Wq5VIJCACRBU8uMF+vx8MBtPpdCKRgA6IZJPLu+QW6x+icoj6O8MkDuLFjg6ptdvb21Kp1Gw2F4tFOp2GDzw5OUmn01QT0ylpG7PD4JCxdkejETiTlmV1Oh1ISEHEBeHW+otY0ZjgxULGE+oYBA8RPUImENnpZzcX+LpQKJTJZIgn1Wo19HlBhRHhho4JbbbcpfYUvhnOsN1uN5vNRqMBf4j+XWoCjEYjKrVFIhE8a2UGhusJH6hQ4SjzLkXTgMRcXl5eXV01Gg3I6R0fHz9//vzk5CSbzWKL3ckkSr2kgeFnYPZAzwbpSiQSsSzLsixgD1uOQ0ToWKlUSqVSvV6HnGk4HE6n0/l8nsPY9EnAy+zQ5/NZljWdTjudDlIvRoC9Xg8aoeycWqHfsY7qhwyYcZcSiQQa6nu9Xr1eByUD3WTo/8Q2EYlEoNTGuEPC2tuMeXWN8M4+h8J+QNVYi0MxsFwuX19fg3E/HA4tyzo6Onrx4sXp6Wkmk6EF3rVFYJ3mD0SevV4PRsi2KTQxRiIRtPYxid2Gk412WLQX1Ov1+XyObBMtIBLPXL3FEPoCJSWTyeRyuXq9DhnsWq3WbreTyeQ2MsSOAbBsTAuHw9lsFv4QMsFAszweDyrDoVAI8DJiH/AKUd2VgahbJ3w4qEYOeYUdGkKqBHAI4NBgMLi/v//ixYvnz5/v7+8DDiVsqMyI3WAHhYcBPEsL7Pf77I5jQKjIaa8u3C+js3ObR9aHaM227WazCeFQlEMgG6NI4+hIqXJLcRvT6fT+/n6xWCyXy91ut1arNRoNKEo4jkZTXlnhD/Vkku2IMDZ4+L29vXa7jR0BhoeiDv7EI5aUQHpmCcu5OeFDzKJQhGiRYEhAAkXFRCJxeHh4enqaz+cxDkmf37KmZtHqkdRQW6QyCkwOVSxs23DXSOe2jJcQPULAM5lMEsBACyJKkX6/n4ixXLLL6OC4CnCS0ul0KpUKBoMICyuVyv7+PgTLtw/2dGo48CpY3eHhYSgU6vV60JWRATxuIO6eo9i+y5j5AtYo8zr8BYl7NpvtdDpQcIrH45AGsixLwiEkhe/KPyOUglAKPZUcP0qt4e1xIG4x6MHDMp1MJih2K7LF68ztkFtbMBjk17ZarW63W61WG43G/v4+5JW2H2ysbKks7ZimibpRPB7HzsVxcUqNylGD3HA1Zh44KNU7TSlnAlWLWCzWbrfBdJNjD+RMBdlztBnsLknG0CmaTqfwSJSTgkFSx37j8deKXjXEY9j/CvdIZ0s3uIwFoSMl/29xmGYoFEomk+l0GuWKWq1Wq9U6nU48HidMqu9fy9ikxkoKlDLfApsL6jqS+aCg0BJq0ptO3GL9A2GkzOKY4OGf0MZDWNXpdAzDQE1p2ca/Pri34gAgBDcIZBIZFPwGoCNTHLvajORkJdBl6GyXYZjL4lsJ8yKMBzyDoY61Wq3VamUyGTksbeO54o4FGGXmBx+HFBdd0Tn9VMqDXwkwQ9YvBQgVu0JUA5k9pBZkAOvDG1YzMNdHKbvdbr/fxzhejFWR2Qu1Xhx1Pu86DFji+zIpYne548Sy1cRrue59Ph/00Wq1WrPZxCSJer2ey+XYCrj6/B2jRMcA0pHdtsyolFrLnVhNrhEaOxThpvCRgovK2BKVJb/fL1vXZLFbMd1tYAaU7KDYjYQKY1WGwyH5WUrL6TYjB/UIk86EOvkKe3PNn5MSGCg5ZjIZcF/BZWm32yigS57q6p4px/NXaKi6upSiOKwX+nUg7cmNT3va6CgtypFgqRSClRl6EhRx9BXrLCYJrkJxg9V5Uh/x05joAkh946ZvPRuUt0K2BVG007EmYdxF6Ry7STwej0QiIAOghs5ahb4j6M7W8QEtkwJxTAp0Puqauh6uET4ELuqorqdM81qmJ70smHFsnlgWpiJdGQ6HoJj0ej0U6DDcS9F3kaOzja3pCtJLSIV82Lz085svEdMMh8OwQ8wwBaGs3+8zx5Z3Rg45XvHry+ATPXCV+Nk6++OTM8inbYR6k6ic0amIfEkrVaLQZRmFIvQi2yMUESSQVFutVrPZtG3bsizWAOWQFipeS93e1Yt1GXohdZko6IBvpgw+ItLV0zKWDVGUZQDMS02n05ZloduwVqt1u93pdCq577gnnLgIxVSclaMn1FsfFEEtKVKud3g7potPiLf99dQJP9sFuxoWX/9RKVpDCkiLXjj4B+AiCE1h7ZyMLRGULbNQPYSWyx3AjGO8d6cfxftRK0+n08lkslarYbxZq9WybRtNybIKgkYHtD6Bp75ij9OvQleUXOeBup7w0ZmiUuvTPcCaVI9ls/jk6+D1ww32+/29vT0U68bjcaPRQMGg3++DeElTXF9DcX3tD2U4Ef22sWn5R9Y/QCXNZrO3t7dgz6BWATPDriSnHQ8GA/wdzX4IFhTxb0e9gg1qs4Y7s/6pKGJs/+TkaF760ul02uv12u02CFbAY3w+H2bxoR+v2+2iBW48HlPPd+eLSVFAXL/yoceKcgvDqYZCoVQqlclk4vE4hkBA8xMcHakXihEDuOrZbJZMJuU83ac71No1wkfEzpES4IZhsHQ2Ho+B5kNlA05P+j0yWsli2xWYLpEn8r+2JHApJ+b3+y3LSqVSqVSqXC7btg2dnmw2i+tltgxQajqdVqvV4XCYy+UwbJx7BHPyr8OPuUb4BfjiFN7Dyuv3+2j28fl8mUwGzDiIDiMgtG3bMIxYLBYOhyeTCfyGlDDawBQdp3/J8iM7mzcwRaV1mGcIZ5jNZovFYrFYbDQapVLp5OQEJRl6eJyGbdulUqnX62F+IMsnSnHIPVwjvPMwDNmBDgSi2+1iFSaTSahsALVHvyloOpPJBHKdSnlwV65AkvVAWiBpZsvlLmewIjPc39/P5XLtdns0GrXb7W63ixCAsNBisej3+6VS6fLyErEre5TAIlim//3NHm6AvtZCVOoBWED9fh9dBdPplF0/QAsReUo+J1VnsArvWplY4ZmlP6QkIZa71NLdeAOiMXu93mg0msvl8vk8FH3Q7AuqOoFZ27ar1Wq1Wm232xj3SeUeXv6TUyV0PeGXd4ayrkVdQPTsQ/EhlUoBoqAXUlqlGCLKsG233kAJRylWvVnmKUktZCCBPZNKpaLRaLFYbLVat7e3uVwOxUnTNNHD1Ww2vV5voVDI5XKxWEzXAv4KaC6uEX4ZSIZQe7vdvr29/fXXX//444/FYvH8+fPj42PJB6DcBgUCufLgIaHAvSXdURf8pBGSPqprGd9pABbbU4gtgbcNhchGo3F9fZ1IJFALhRvEOOHT09OXL1+m0+nDw0MWMKiMzuZd1w5dI7yzGgqQPapIQUmNKsOIygiK0AFC9w2vQCXlrmKH61dQZNs+7HAbDFbZgJSRiRAQqdVq1JtEMZBzdtFLKZkxSi+Se7hGuJZ6Gqtb+IvP5wsGg1Bti0QihmGkUins8ZhexCZUpIIQDgSTC0YYCASoEr3bOiE7pLgpcDbDnXqmlgl7czcBkQ3iy/DqwWAwGo3iqhG1hsNh409OnxxL+hSZZa4Rfkk7pKq8LEZj8Ho8HkdjxHw+l23mUHZC9AViNxjPIFty7tfOXYGkhssBYzv5IcoKgxSaSCROT08nk0k8Hs/n89lsFqORcB+Y7uIEZJlekmbdwzXCdTkocqQutTO8Xm8sFsM2j52eIsJcamBvVavV6+vr6+vrSqXi9XohADUajaRiys7DUaKaCod741Ik7dzv98fj8ZOTE8yfQ3cFGp0gPKOH8VQAcisTrhFuXrNWKtfACfF3SuvKkhrNAF2wULtAAtnr9ZrNZqfTge7oxkLDjnQ8Bns0v+0FrCQdB21NmUwGG1AgEEC7llQ2kCQhpRTh2PLiHq4RrttKyx4IhW8lPSQnVMo1h9EOBwcH9JlgP4fDYZQQdx6OSr7Lls370trh0ygRwvxT3x3Y0e84BtwlrLlGuKEwJhIbAA+ygi/3e52ZHQwGs9ns3t5eOBwG0QTrbzAYYG7EllOdlTOkrBPsECnrZrwZWR6U0SnqKxIv1YNPZSSB0kfvVupdI9zEw0jZFX2ZOsqZIWqF4hvQ1IODA7C9ID+F2saW4C1DX/AHwCMDVoRJOMViEXEvdQa27EeR/+ROJE1L93VK/Om6QdcIN1l/cmyorAcoLfyG1srI+WcQ8ETZAMgNus53MnmGczM5ZDMcDi8WC3Cs0+l0LBbjSLMVItx3TdgcgRadHLvziqhrhN96C8WdNnXGclABNkTlDUXFnbRWcT6hx+NJJBJwjBjqAB45ay07aZl1HE//dffdukb4xKRQl0mnKBXwjfmcyuImVTUSiRwcHFiWxam6GGCUSCSk097eMFy7co3w6cltKGMntgcJZQsFvhljG8LhMBJUNnAwT3Pt5/GuFpfCZ9wzsqq3I0gi5Zb1a9JWiVJKAVIJnziO33AP1wi/rSKHrve+veYa2WTL0EtdM9c1QjccdSk4i43FxdbHjUh5VcRd3KfgekL3WIqvbONgVwwnI5tntW6Ve7ie0D3u3PCu6/Abyyc3uIdrhO6xG4hfoZIvE8+9k6y4a6iuEbqHsUNunc6ZftJzpF0jdI8vlvKtMx1NF5hZ/XOOrFe3BO8aoXtsFc0yM3TsJ3IP1whdT3hftC/H0p9rfq4RuofDyCfXJNzDrRN+5c52nWneKwblutmgK4PvHu7hHm446qI77uGGo+7hHu7hhqPu4R6uEbqHe7hG6B7u4R5f8Pj/AGheD49ckYniAAAAAElFTkSuQmCC" alt="Miranda Nails"></span>
-          <span class="bch-label">Nails</span>
-        </a>
-        <a class="bch-partner" href="https://www.surfclubnewport.com/" target="_blank" rel="noopener noreferrer" aria-label="Surf Club (opens in a new tab)">
-          <span class="bch-partner-logo"><span class="bch-partner-name">Surf Club</span></span>
-          <span class="bch-label">Dinner</span>
-        </a>
-        <a class="bch-partner" href="https://www.midtownoyster.com/" target="_blank" rel="noopener noreferrer" aria-label="Midtown Oyster Bar (opens in a new tab)">
-          <span class="bch-partner-logo"><span class="bch-partner-name">Midtown Oyster Bar</span></span>
-          <span class="bch-label">Raw Bar &amp; Drinks</span>
-        </a>
-        <a class="bch-partner" href="https://brentonhotel.com/" target="_blank" rel="noopener noreferrer" aria-label="Brenton Hotel (opens in a new tab)">
-          <span class="bch-partner-logo"><span class="bch-partner-name">Brenton Hotel</span></span>
-          <span class="bch-label">Places to Stay</span>
-        </a>
-        <a class="bch-partner" href="https://www.marriott.com/en-us/hotels/pvdlw-newport-marriott-hotel-and-spa/overview/" target="_blank" rel="noopener noreferrer" aria-label="Newport Marriott Hotel and Spa (opens in a new tab)">
-          <span class="bch-partner-logo"><span class="bch-partner-name">Newport Marriott Hotel &amp; Spa</span></span>
-          <span class="bch-label">Places to Stay</span>
-        </a>
-        </div>
-        <p class="bch-perks-note">Perks are available exclusively to groups with a confirmed Newport Boat Adventures cruise.</p>
-      </div>
-      <div class="bch-cta-row center">
-        <a class="bch-btn bch-btn-wide" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Your Cruise &amp; Unlock Perks</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. REVIEWS — fill in the placeholders -->
-  <section class="bch-section">
-    <div class="bch-wrap">
-      <div class="bch-head bch-center">
-        <span class="bch-label">What the bridal party says</span>
-        <h2 class="bch-h2">Loved by Bachelorette Crews</h2>
-        <div class="bch-stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <div class="bch-rating-line">70+ five-star reviews on Google &amp; TripAdvisor</div>
-      </div>
-      <div class="bch-reviews">
-        <div class="bch-review"><div class="bch-stars">★★★★★</div><p>"[review text]"</p><span class="bch-label">[first name], [month/year]</span></div>
-        <div class="bch-review"><div class="bch-stars">★★★★★</div><p>"[review text]"</p><span class="bch-label">[first name], [month/year]</span></div>
-        <div class="bch-review"><div class="bch-stars">★★★★★</div><p>"[review text]"</p><span class="bch-label">[first name], [month/year]</span></div>
-      </div>
-      <div class="bch-cta-row center">
-        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Your Cruise</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. GALLERY (SWAP any photo) -->
-  <section class="bch-section alt">
-    <div class="bch-wrap">
-      <div class="bch-head bch-center">
-        <span class="bch-label">On the water 📸</span>
-        <h2 class="bch-h2">Bachelorette Cruise Moments</h2>
-      </div>
-      <div class="bch-gallery">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/33_bachelorette_captioned_hats.jpg" alt="Bachelorette hats on the bow">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/caption%20(6).jpg" alt="Champagne toast on the boat">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Bachelorette%20-%20Events.png" alt="Bachelorette group at sunset by Castle Hill">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/a-fun-birthday-trip-out.jpg" alt="Matching hats on a group cruise">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/can-t-beat-a-sunset-cruise.jpg" alt="Sunset over Newport Harbor">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Susnset%20Lauren%20Finn.webp" alt="Group photo at golden hour">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/41_couple_floats_cove.jpg" alt="Floating in a Newport cove">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/43_group_tower_flag.jpg" alt="Group on the boat with the flag">
-        <img loading="lazy" src="https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/nothing-beats-newport.jpg" alt="Cruising Newport by boat">
-      </div>
-      <div class="bch-tag">Tag us <a href="https://www.instagram.com/newport_boat_adventures_ri" target="_blank" rel="noopener">@newport_boat_adventures_ri</a></div>
-      <div class="bch-cta-row center">
-        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Now</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. FAQ -->
-  <section class="bch-section">
-    <div class="bch-wrap">
-      <div class="bch-head bch-center">
-        <span class="bch-label">Good to know</span>
-        <h2 class="bch-h2">Bachelorette Cruise FAQ</h2>
-      </div>
-      <div class="bch-faq">
-        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>How many people fit on the boat?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Up to 12 guests.</div></div></div>
-        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>Can we bring our own drinks?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Yes. You're welcome to bring your own food, drinks and alcohol for personal consumption. We have a cooler onboard with light refreshments, and catering is available from local partners.</div></div></div>
-        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>Can we bring decorations?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Yes, but please no confetti or glitter. We have a decor kit you can add.</div></div></div>
-        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>What happens if the weather is bad?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">If bad weather is expected, we'll reach out as early as possible to reschedule or cancel. If we cancel, you get a full refund. If you cancel: full refund 7+ days before your charter, 50% refund 2–7 days before, and no refund within 48 hours.</div></div></div>
-        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>How do the partner perks work?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Once your cruise is booked, you'll receive a perk card with your confirmation. Show it, along with the name on your booking, at any of our partners during your stay.</div></div></div>
-        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>How far ahead should we book?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Summer weekends fill up early. We recommend booking 2–4 months ahead.</div></div></div>
-        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>Where do we meet?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Ann Street Pier on Thames Street, right in downtown Newport and an easy walk from shops, restaurants and hotels.</div></div></div>
-        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)"><span>Do you do larger groups?</span><em class="faq-icon">+</em></button><div class="faq-answer"><div class="faq-answer-inner">Our boat is USCG-rated for up to 12 guests. Groups of 7–12 book as a bareboat charter. <a href="#bareboat-charter">Here's how that works.</a></div></div></div>
-      </div>
-      <div class="bch-cta-row center">
-        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Now</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. FINAL CTA  (SWAP: background-image) -->
-  <section class="bch-final" style="background-image:url('https://raw.githubusercontent.com/lucasbarnes3740/NBA-Images/main/Susnset%20Lauren%20Finn.webp')">
-    <div class="bch-wrap">
-      <h2 class="bch-script">Your Crew. Our Boat. One Day.</h2>
-      <p class="bch-lead">Lock in your Newport bachelorette cruise before summer weekends fill up.</p>
-      <div class="bch-cta-row center">
-        <a class="bch-btn" href="https://fareharbor.com/embeds/book/newportboatadventuresri/?full-items=yes&flow=1424328">Book Now</a>
-        <button class="bch-btn-ghost" type="button" onclick="navigate('contact')">Ask Us a Question</button>
-      </div>
-      <span class="bch-text">or text us at <a href="sms:+14018303839">(401) 830-3839</a></span>
-    </div>
-  </section>
-
-  <div id="footer-bachelorette"></div>
-</div>
-
 <!-- ══════════════ ABOUT PAGE ══════════════ -->
 <div id="page-about" class="page">
   <div class="page-hero">
@@ -2736,27 +2320,6 @@ function navigate(page){
   const al=document.querySelector('[data-page="'+page+'"]');
   if(al) al.classList.add('active');
   window.scrollTo(0,0);
-  setPageMeta(page);
-  if(page==='bachelorette'){ if(location.hash!=='#bachelorette') history.replaceState(null,'','#bachelorette'); }
-  else if(location.hash==='#bachelorette'){ history.replaceState(null,'',location.pathname+location.search); }
-}
-var PAGE_META={
-  bachelorette:{
-    t:'Newport Bachelorette Party Boat Cruises | Newport Boat Adventures',
-    d:'Private bachelorette cruises from Newport for up to 12 guests. Sunset sails, half-day adventures, Block Island day trips, decor, photographers and local partner perks. Book your Newport bach weekend.'
-  }
-};
-var DEFAULT_META=null;
-function setPageMeta(page){
-  var md=document.querySelector('meta[name="description"]');
-  if(!DEFAULT_META) DEFAULT_META={t:document.title,d:md?md.getAttribute('content'):''};
-  var m=PAGE_META[page]||DEFAULT_META;
-  document.title=m.t; if(md) md.setAttribute('content',m.d);
-}
-function bchScrollTo(id){
-  var el=document.getElementById(id); if(!el) return;
-  var top=el.getBoundingClientRect().top+window.pageYOffset-70;
-  window.scrollTo({top:top,behavior:'smooth'});
 }
 function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
 function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open')}
@@ -2973,7 +2536,7 @@ function startReviewTimer(){
 document.addEventListener('DOMContentLoaded',()=>{
   // Inject shared footer into every page
   const tpl = document.getElementById('footer-tpl');
-  const ids = ['footer-home','footer-charters','footer-events','footer-bachelorette','footer-about','footer-faq','footer-menu','footer-contact'];
+  const ids = ['footer-home','footer-charters','footer-events','footer-about','footer-faq','footer-menu','footer-contact'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if(el && tpl) el.appendChild(tpl.content.cloneNode(true));
@@ -2997,7 +2560,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   // Handle deep links: open specific FAQ items by hash
   function handleHashRoute(){
     var hash = window.location.hash;
-    if(hash === '#bachelorette'){ navigate('bachelorette'); return true; }
     if(hash === '#bareboat-charter' || hash === '#faq'){
       navigate('faq');
       if(hash === '#bareboat-charter'){
