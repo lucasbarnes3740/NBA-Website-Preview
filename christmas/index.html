@@ -2,17 +2,15 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Merry Christmas from Newport Boat Adventures</title>
-<meta name="description" content="A holiday note from Lucas &amp; Nik. Tap to open.">
-<meta property="og:title" content="A Christmas card from Newport Boat Adventures">
-<meta property="og:description" content="From Lucas &amp; Nik. Tap to open.">
-<meta property="og:image" content="https://newportboatadventuresri.com/christmas/preview.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<title>Happy Holidays from Newport Boat Adventures</title>
+<meta name="claude:search" content="A tap-to-open digital holiday card for a boat charter company. A sealed envelope opens to a Happy Holidays card with falling snow, twinkling string lights, a polaroid photo aboard a center console boat and an island steel-drum tune. Like an animated e-card or holiday greeting.">
+<meta name="description" content="A little something from Lucas &amp; Nik. Tap to open.">
+<meta property="og:title" content="You've got a holiday card from Newport Boat Adventures">
+<meta property="og:description" content="A little something from Lucas &amp; Nik. Tap to open.">
 <meta property="og:url" content="https://newportboatadventuresri.com/christmas/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Newport Boat Adventures">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F1933">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +42,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#24406A 0%,var(--navy) 45%,va
 .open .seal{opacity:0}
 .open .peek{transform:translateY(-70%)}
 .tap{font-family:"Playfair Display",serif;letter-spacing:.32em;font-size:13px;text-transform:uppercase;color:var(--soft);animation:pulse 1.8s ease-in-out infinite}
+.sound{font-style:italic;font-size:17px;color:var(--soft);margin-top:-22px;opacity:.85}
 @keyframes pulse{50%{opacity:.35}}
 
 /* ---------- card ---------- */
@@ -55,19 +54,18 @@ body{background:radial-gradient(120% 80% at 50% 0%,#24406A 0%,var(--navy) 45%,va
 @keyframes tw{50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
 h1{font-family:"Parisienne",cursive;font-weight:400;font-size:clamp(64px,19vw,92px);line-height:.95;text-shadow:0 0 28px rgba(255,214,150,.35)}
 .sub{font-style:italic;font-size:24px;color:var(--aqua);margin:10px 0 26px}
-.polaroid{background:#FFFDF8;padding:12px 12px 0;border-radius:3px;transform:rotate(-2.2deg);box-shadow:0 24px 50px rgba(0,0,0,.5);margin:0 6px;opacity:0;transition:opacity 1s ease 2s,transform 1.4s cubic-bezier(.2,.8,.2,1) 2s}
+.polaroid{background:#FFFDF8;padding:10px;border-radius:3px;transform:rotate(-2deg);box-shadow:0 24px 50px rgba(0,0,0,.5);margin:0 -10px;opacity:0;transition:opacity 1s ease 2s,transform 1.4s cubic-bezier(.2,.8,.2,1) 2s}
 .show .polaroid{opacity:1}
 #card:not(.show) .polaroid{transform:rotate(-12deg) scale(.85)}
 .polaroid img{display:block;width:100%;aspect-ratio:840/943;object-fit:cover;filter:saturate(.92) contrast(1.03)}
-.polaroid p{font-family:"Caveat",cursive;color:var(--navy);font-size:27px;padding:8px 0 12px}
 .msg{font-family:"Playfair Display",serif;font-size:21px;line-height:1.5;margin:36px 4px 8px}
 .msg2{font-style:italic;font-size:21px;color:var(--aqua);line-height:1.45;margin:0 10px}
-.sig{font-family:"Caveat",cursive;font-size:46px;color:#FFB49E;margin:22px 0 4px}
+.sig{font-family:"Caveat",cursive;font-size:34px;color:#FFB49E;margin:22px 0 4px}
 .co{font-family:"Playfair Display",serif;font-weight:600;letter-spacing:.24em;font-size:14px;margin-top:4px}
 .tag{font-style:italic;font-size:19px;color:var(--soft);margin-top:4px}
 .links{display:flex;gap:12px;justify-content:center;margin-top:30px}
 .links a{color:var(--cream);text-decoration:none;font-family:"Playfair Display",serif;font-size:14px;letter-spacing:.06em;border:1px solid rgba(201,223,224,.45);border-radius:40px;padding:11px 18px;background:rgba(255,255,255,.05)}
-#mute{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,223,224,.5);background:rgba(15,25,51,.7);color:var(--cream);font-size:20px;display:none;cursor:pointer;backdrop-filter:blur(6px)}
+#mute{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;height:48px;min-width:48px;padding:0 16px;border-radius:40px;border:1px solid rgba(201,223,224,.5);background:rgba(15,25,51,.75);color:var(--cream);font:500 15px "Playfair Display",serif;display:none;cursor:pointer;backdrop-filter:blur(6px)}
 #mute.on{display:block}
 @media (prefers-reduced-motion:reduce){.env,.tap,.lights i{animation:none}}
 </style></head>
@@ -82,15 +80,15 @@ h1{font-family:"Parisienne",cursive;font-weight:400;font-size:clamp(64px,19vw,92
     <div class="seal"><svg viewBox="0 0 40 40" fill="none" stroke="#FFF1E4" stroke-width="2.6" stroke-linecap="round"><path d="M5 22c4-4 8-4 12 0s8 4 12 0 6-3 7-2"/><path d="M5 29c4-4 8-4 12 0s8 4 12 0 6-3 7-2"/><path d="M13 16a7 7 0 0 1 14 0"/></svg></div>
   </div>
   <div class="tap">Tap to open</div>
+  <div class="sound">Turn your sound on</div>
 </div>
 
 <main id="card" aria-live="polite">
   <div class="lights" id="lights"></div>
-  <h1>Merry<br>Christmas</h1>
+  <h1>Happy<br>Holidays</h1>
   <div class="sub">from our family to yours</div>
   <figure class="polaroid">
     <img src="photo.jpg" alt="Lucas and Nik aboard One Day">
-    <p>Lucas &amp; Nik aboard <i>One Day</i></p>
   </figure>
   <p class="msg">Thank you for spending time on the water with us this year.</p>
   <p class="msg2">Wishing you a warm, happy holiday season and a wonderful New Year.</p>
@@ -102,9 +100,11 @@ h1{font-family:"Parisienne",cursive;font-weight:400;font-size:clamp(64px,19vw,92
     <a href="https://www.instagram.com/newport_boat_adventures_ri/" target="_blank" rel="noopener">Instagram</a>
   </div>
 </main>
-<button id="mute" aria-label="Turn music off">♪</button>
+<button id="mute" aria-label="Pause music">♪ Music on</button>
+<audio id="song" src="music.mp3" loop playsinline preload="auto"></audio>
 
 <script>
+{
 /* lights */
 const cols=['#FFD98A','#FF8F78','#C9F0F2','#FFE9B8','#FF8F78','#8FDDE0'];
 document.getElementById('lights').innerHTML=Array.from({length:13},(_,i)=>{const t=i/12,y=Math.round(4*28*t*(1-t)-14);return`<i style="--c:${cols[i%6]};--y:${y};--d:${(i*.37%1.6).toFixed(2)}s"></i>`}).join('');
@@ -120,31 +120,25 @@ function tick(t){cx.clearRect(0,0,W,H);for(const f of flakes){f.y+=f.v;f.x+=Math
  if(flakes.length<target)flakes.push(flake(true));if(!still)requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 
-/* music box: "Jingle Bells" (public domain, 1857), played live, no audio file */
-let ac,master,playing=false,timer;
-const N={G3:196,C4:261.6,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784,C6:1046.5};
-const tune=[['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
-['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],
-['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
-['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['G5',1],['G5',1],['F5',1],['D5',1],['C5',4]];
-const bass=['C4','G3','C4','G3','C4','G3','C4','G3','F4','C4','C4','G3','G4','G3','G4','G3','C4','G3','C4','G3','C4','G3','C4','G3','F4','C4','C4','G3','G4','G3','C4','C4'];
-function bell(f,t,len,vol){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*4.01;
- const g2=ac.createGain();g2.gain.value=.18;o2.connect(g2).connect(g);o.connect(g);g.connect(master);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.start(t);o2.start(t);o.stop(t+len+.05);o2.stop(t+len+.05)}
-function play(){const beat=.36;let t=ac.currentTime+.15,s=t;
- for(const[n,d]of tune){bell(N[n],t,1.6,.2);if(n==='E5'||n==='C5')bell(N[n]*2,t,.5,.03);t+=d*beat}
- bass.forEach((n,i)=>bell(N[n],s+i*2*beat,1.4,.09));
- timer=setTimeout(()=>{if(playing)play()},(t-ac.currentTime+1.4)*1000)}
-function startMusic(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();master=master||ac.createGain();master.gain.value=.55;
- const rv=ac.createDelay();rv.delayTime.value=.23;const fb=ac.createGain();fb.gain.value=.25;master.connect(ac.destination);master.connect(rv);rv.connect(fb).connect(rv);rv.connect(ac.destination);
- ac.resume();playing=true;play();document.getElementById('mute').classList.add('on')}catch(e){}}
-document.getElementById('mute').onclick=()=>{if(playing){playing=false;clearTimeout(timer);master.gain.setTargetAtTime(0,ac.currentTime,.1);mute.textContent='🔇';mute.setAttribute('aria-label','Turn music on')}
- else{master.gain.setTargetAtTime(.55,ac.currentTime,.1);playing=true;play();mute.textContent='♪';mute.setAttribute('aria-label','Turn music off')}};
+/* ---------- music ----------
+   "Jingle Bells" (public domain, 1857) arranged as an island steel-drum tune
+   (music.mp3, made for this card). A plain audio file is what phones play most
+   reliably from a tap, and iPhones play it even with the silent switch on. */
+const song=document.getElementById('song'),mute=document.getElementById('mute');
+let wanted=false;
+function setBtn(){mute.textContent=song.paused?'♪ Play music':'♪ Music on';mute.setAttribute('aria-label',song.paused?'Play music':'Pause music')}
+function playNow(){const p=song.play();if(p&&p.catch)p.then(setBtn,setBtn);else setBtn()}
+song.addEventListener('play',setBtn);song.addEventListener('pause',setBtn);
+mute.onclick=()=>{if(song.paused){wanted=true;playNow()}else song.pause()};
 
 /* open */
 const intro=document.getElementById('intro');let opened=false;
-function open(){if(opened)return;opened=true;intro.classList.add('open','gone');document.getElementById('card').classList.add('show');target=110;startMusic();setTimeout(()=>intro.remove(),2000)}
+function open(){if(opened)return;opened=true;intro.classList.add('open','gone');document.getElementById('card').classList.add('show');target=110;
+  wanted=true;mute.classList.add('on');setBtn();
+  playNow();
+  setTimeout(()=>intro.remove(),2000)}
 intro.addEventListener('click',open);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
-if(location.hash==='#open'){intro.remove();opened=true;const c=document.getElementById('card');c.style.transition='none';c.classList.add('show');c.querySelector('.polaroid').style.transition='none'}
+if(location.hash==='#open'){intro.remove();opened=true;const c=document.getElementById('card');c.style.transition='none';c.classList.add('show');c.querySelector('.polaroid').style.transition='none';mute.classList.add('on');setBtn()}
+}
 </script>
 </body></html>
